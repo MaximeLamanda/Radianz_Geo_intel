@@ -16,14 +16,14 @@ Rassembler les données publiques géographiques de plusieurs pays dans une seul
 
 > « Toutes les toitures de plus de 1 000 m² et les parkings de plus de 1 500 m² sans panneaux, à moins de 5 km d'un poste source qui a de la capacité d'accueil, dont le propriétaire est une société, en Occitanie. Classées par puissance installable. »
 
-Les seuils et la région sont des exemples ; la région pilote reste à choisir.
+Les seuils et la région sont des exemples ; la région pilote reste à choisir. **Le critère réseau est à reformuler** : voir les risques 3 et 4.
 
 **Pourquoi ce marché**
 
-1. **Preuve existante** : Radianz a déjà fait de la détection de panneaux et publié sur la prospection solaire B2B. Aucun concurrent étudié ne met en avant de vision par ordinateur (voir le [benchmark](benchmark.md)).
-2. **Urgence réglementaire** : la loi APER oblige à équiper de panneaux les parkings existants de plus de 1 500 m², avec des échéances de 2026 à 2028.
-3. **Cadre légal simple** : les propriétaires visés sont surtout des sociétés, identifiables avec le fichier des parcelles des personnes morales et Sirene, sans données nominatives sur des personnes physiques.
-4. **Transposable à d'autres pays** : toiture, parking, réseau électrique et ensoleillement sont des critères communs à toute l'Europe, contrairement à la faisabilité au regard du PLU.
+1. **Preuve existante** : Radianz a déjà fait de la détection de panneaux et publié sur la prospection solaire B2B. Aucun concurrent étudié ne met en avant de vision par ordinateur (voir le [benchmark](benchmark.md)). Aucune donnée ouverte ne recense les ombrières ; pour les toitures, OpenPVMapper (juillet 2026) donne une première base, à compléter.
+2. **Urgence réglementaire** : la loi APER oblige à équiper les parkings existants de plus de 1 500 m², avec des échéances au 1er juillet 2026 et au 1er juillet 2028. Depuis la loi du 26 novembre 2025, des reports sont possibles jusqu'en 2028 et 2030. Les toitures des bâtiments neufs sont aussi visées (40 % en 2026, 50 % en 2027), puis celles des bâtiments existants à partir de 2028. Aucune base officielle ne recense les sites assujettis.
+3. **Cadre légal simple en France** : les propriétaires visés sont surtout des sociétés, identifiables avec le fichier des parcelles des personnes morales et Sirene, sans données nominatives sur des personnes physiques.
+4. **Transposable à d'autres pays** : toiture, parking, réseau électrique et ensoleillement sont des critères communs à toute l'Europe, et la directive européenne sur la performance énergétique des bâtiments (EPBD, art. 10) crée la même demande partout. Les données, elles, diffèrent d'un pays à l'autre (voir le [mappage](donnees/mappage.md)).
 5. **Le tri de masse est le besoin central** : les prospecteurs veulent des listes de centaines de sites, pas une fiche à la fois.
 
 **Écartés comme premier marché** (pas définitivement)
@@ -55,10 +55,27 @@ Hypothèse de départ : un fondateur seul ou presque, financé par l'activité d
 
 **Critère de pivot** : moins de 3 clients payants au 1er juin 2027. On teste alors une cible voisine qui utilise les mêmes données (stockage par batteries, bornes de recharge, data centers) avant d'ouvrir un deuxième pays.
 
+## Moyens
+
+**Serveur** : VPS Hostinger KVM 2 à Düsseldorf (2 vCPU, 8 Go de RAM, 100 Go de disque, Ubuntu 24.04 avec Docker), créé le 30 novembre 2026. Il peut servir l'index de recherche, pas héberger les référentiels complets (voir le [modèle de données](donnees/modele.md)).
+
+## Données
+
+- [Modèle commun](donnees/modele.md) : entités, faits sourcés, identifiants, licences.
+- [Mappage par pays](donnees/mappage.md) : quelle source remplit quel critère, dans huit pays.
+- [Catalogue des sources françaises](donnees/sources-france.md).
+- [Notes de recherche](donnees/recherche/README.md) du 1er décembre 2026.
+
 ## Risques et questions ouvertes
 
 1. **Cible non validée par des clients** : aucun prospect réel n'a encore été cité.
 2. **Financement non tranché** : entreprise financée par ses clients, ou startup qui lève des fonds ? Les seuils ci-dessus supposent la première option.
+3. **Capacité d'accueil inutilisable en l'état** : Caparéseau n'autorise que la consultation, et toute réutilisation systématique exige l'accord écrit de RTE. De plus, RTE ne publie plus les coordonnées de ses postes depuis 2025.
+4. **Le critère « poste source » ne vaut que pour les grands projets** : jusqu'à 250 kVA, une toiture se raccorde au poste HTA/BT de quartier, dont la capacité n'est publiée nulle part.
+5. **Licence ODbL** : OpenStreetMap et la plupart des socles européens (bâtiments d'Overture, modèle du JRC, EUBUCCO) imposent de publier sous la même licence toute base qui les mélange à d'autres données.
+6. **Propriétaire identifiable pour la moitié des grands bâtiments au mieux** : 49,9 % des bâtiments de plus de 1 000 m² en Occitanie ont un propriétaire personne morale connu, personnes publiques comprises. Seuls la France et le Royaume-Uni publient ce lien en open data.
+7. **Marché des toitures de 100 à 500 kWc passé à l'appel d'offres** depuis septembre 2025 : à la 2e période, 288 MWc ont été retenus sur 963 MWc déposés.
+8. **Changement de nomenclature** : la NAF 2025 remplace la NAF rév. 2 dans Sirene en janvier 2027.
 
 ## Journal des décisions
 
@@ -66,3 +83,4 @@ Hypothèse de départ : un fondateur seul ou presque, financé par l'activité d
 |---|---|
 | 2026-12-01 | Premier marché : la prospection solaire sur toitures et parkings d'entreprises, en France d'abord. |
 | 2026-12-01 | Critères de réussite à 3, 6 et 12 mois, indicateur principal et critère de pivot. |
+| 2026-12-01 | Un modèle de données commun à tous les pays, alimenté par un mappage par pays ([ADR-0001](adr/0001-modele-commun-multi-pays.md)). |
