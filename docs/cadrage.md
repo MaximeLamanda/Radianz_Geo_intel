@@ -34,14 +34,35 @@ Les seuils et la région sont des exemples ; la région pilote reste à choisir.
 
 ## Critères de réussite
 
-_En discussion._
+Hypothèse de départ : un fondateur seul ou presque, financé par l'activité d'agence.
+
+**1er mars 2027 : « ça marche pour de vrai »**
+- La requête de référence fonctionne via le MCP sur une région pilote : réponse en moins de 30 secondes, liste exportable.
+- La détection des panneaux existants est juste sur au moins 9 sites sur 10, vérifiée à la main sur 500 sites.
+- 5 clients pilotes l'utilisent sur leurs vrais dossiers, et au moins 1 paie.
+
+**1er juin 2027 : « ça se vend »**
+- Toute la France métropolitaine est couverte.
+- 10 clients paient, soit environ 4 000 € par mois à environ 400 € par mois et par équipe (prix à fixer).
+- 4 des 5 clients pilotes l'utilisent encore chaque semaine.
+
+**1er décembre 2027 : « ça passe la frontière »**
+- Un deuxième pays est ouvert, avec la même requête de référence.
+- 30 clients paient, environ 12 000 € par mois.
+- 3 clients citent un projet signé sur un site trouvé avec Radianz.
+
+**Indicateur principal** : le nombre de sites qualifiés que les clients exportent chaque semaine. Il mesure la valeur livrée, pas seulement l'usage.
+
+**Critère de pivot** : moins de 3 clients payants au 1er juin 2027. On teste alors une cible voisine qui utilise les mêmes données (stockage par batteries, bornes de recharge, data centers) avant d'ouvrir un deuxième pays.
 
 ## Risques et questions ouvertes
 
 1. **Cible non validée par des clients** : aucun prospect réel n'a encore été cité.
+2. **Financement non tranché** : entreprise financée par ses clients, ou startup qui lève des fonds ? Les seuils ci-dessus supposent la première option.
 
 ## Journal des décisions
 
 | Date | Décision |
 |---|---|
 | 2026-12-01 | Premier marché : la prospection solaire sur toitures et parkings d'entreprises, en France d'abord. |
+| 2026-12-01 | Critères de réussite à 3, 6 et 12 mois, indicateur principal et critère de pivot. |
