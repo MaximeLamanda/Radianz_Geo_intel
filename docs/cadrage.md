@@ -6,6 +6,8 @@ Document vivant, rempli au fil des séances de cadrage. Chaque décision est dat
 
 Rassembler les données publiques géographiques de plusieurs pays dans une seule couche de données, interrogeable en masse par des agents IA via un serveur MCP unique, et l'enrichir d'intelligence maison (vision par ordinateur, scores).
 
+Cette couche sert plusieurs cas d'usage avec le même modèle de données : le solaire en toiture et parking d'abord, puis le développement foncier ou d'autres métiers ([ADR-0002](adr/0002-modele-independant-des-cas-d-usage.md)).
+
 ## Premier marché
 
 **Cible** : les équipes de prospection solaire qui cherchent des toitures et des parkings d'entreprises à équiper (installateurs et développeurs photovoltaïques).
@@ -84,3 +86,4 @@ Hypothèse de départ : un fondateur seul ou presque, financé par l'activité d
 | 2026-12-01 | Premier marché : la prospection solaire sur toitures et parkings d'entreprises, en France d'abord. |
 | 2026-12-01 | Critères de réussite à 3, 6 et 12 mois, indicateur principal et critère de pivot. |
 | 2026-12-01 | Un modèle de données commun à tous les pays, alimenté par un mappage par pays ([ADR-0001](adr/0001-modele-commun-multi-pays.md)). |
+| 2026-12-01 | Un modèle commun indépendant des cas d'usage ; le site est le rôle que chaque cas d'usage donne à un objet ([ADR-0002](adr/0002-modele-independant-des-cas-d-usage.md)). |

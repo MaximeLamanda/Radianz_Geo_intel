@@ -42,8 +42,8 @@ Les identifiants de sources renvoient au [catalogue des sources françaises](sou
 | Bâtiment · identifiant | `rnb` | identifiant RNB, liens vers BD TOPO, BDNB, BAN et parcelles | national ; export de 10,4 Go | Licence Ouverte 2.0 |
 | Toiture · matériau | `ign-bdtopo-batiment` | code repris des fichiers fonciers | renseigné pour environ la moitié des bâtiments | Licence Ouverte 2.0 |
 | Toiture · pente, orientation | `ign-lidar-hd` | calcul sur le modèle de surface à 50 cm | couverture en cours (78 % en septembre 2026, selon un calcul tiers) | Licence Ouverte 2.0 |
-| Site · puissance installable | calcul | surface utile × ratio : 60 à 180 Wc/m² en toiture, 90 à 120 Wc/m² en ombrière | ratios à calibrer | — |
-| Site · productible | `pvgis` | grille régionale précalculée, plutôt qu'un appel par site | toute l'Europe | attribution obligatoire |
+| Critère solaire · puissance installable | calcul | surface utile × ratio : 60 à 180 Wc/m² en toiture, 90 à 120 Wc/m² en ombrière | ratios à calibrer | — |
+| Critère solaire · productible | `pvgis` | grille régionale précalculée, plutôt qu'un appel par site | toute l'Europe | attribution obligatoire |
 | Toiture · panneaux existants | `openpvmapper`, puis détection Radianz sur `ign-bdortho` | rattachement par `rnb_id` ; précision d'environ 75 %, 98 % quand trois sources concordent | 1 135 850 installations en toiture | CC BY 4.0 annoncée, mais contient des données OSM : à clarifier |
 | Parking · ombrières existantes | détection Radianz sur `ign-bdortho` | — | probablement absentes d'OpenPVMapper | — |
 | Parking · contour, surface | `enr-parkings-sup500` (Géoplateforme), `ign-bdtopo-parking`, OSM, détection | 214 649 parkings de plus de 500 m², dont 86 848 de plus de 1 500 m² | la BD TOPO ne relève les parkings privés qu'au-delà de 5 000 m² ; producteur et licence de la couche Géoplateforme inconnus | variable (OSM : ODbL) |

@@ -1,6 +1,6 @@
 # Radianz Geo Intel
 
-Couche de données géographiques publiques, jointes et interrogeables en masse par des agents IA. Premier usage : trouver des toitures et des parkings d'entreprises où installer du photovoltaïque, en France d'abord, puis dans d'autres pays.
+Couche de données géographiques publiques, jointes et interrogeables en masse par des agents IA. Elle sert plusieurs cas d'usage avec les mêmes données : d'abord la recherche de toitures et de parkings d'entreprises où installer du photovoltaïque, en France puis dans d'autres pays ; ensuite, par exemple, le développement foncier.
 
 ## Langage
 
@@ -11,29 +11,43 @@ Entreprise qui paie Radianz, aujourd'hui un installateur ou un développeur phot
 _À éviter_ : utilisateur (c'est la personne, pas l'entreprise)
 
 **Prospecteur** :
-Personne qui, chez un client, cherche des sites à équiper de panneaux solaires.
+Personne qui, chez un client, cherche des sites pour son métier : des toitures et des parkings à équiper, des terrains à bâtir…
 _À éviter_ : commercial, utilisateur
 
 **Agent IA** :
 Logiciel conversationnel (Claude, ChatGPT ou agent maison) qui interroge Radianz pour le compte d'un prospecteur.
 _À éviter_ : bot, assistant
 
-### Cibles de prospection
+### Cas d'usage et recherche
+
+**Cas d'usage** :
+Métier que Radianz sert avec les données du modèle commun : solaire en toiture et parking, développement foncier…
+
+**Site** :
+Ce qu'une recherche renvoie et classe pour un cas d'usage : une toiture ou un parking en solaire, une parcelle ou une unité foncière en développement foncier. Ce n'est pas une entité du modèle commun, mais le rôle qu'y joue un objet.
+
+**Critère** :
+Indicateur qu'un cas d'usage calcule à partir des faits du modèle commun : puissance installable, surface libre, distance au poste électrique…
+
+**Tri de masse** :
+Filtrer tous les sites d'un territoire sur des critères, puis classer ceux qui restent.
+
+**Index de recherche** :
+Table pré-calculée propre à un cas d'usage, une ligne par site, sur laquelle tourne le tri de masse.
+
+### Objets du territoire
 
 **Toiture** :
-Toit d'un bâtiment, candidat à une installation photovoltaïque.
+Toit d'un bâtiment.
 
 **Parking** :
-Aire de stationnement extérieure, candidate à des ombrières photovoltaïques.
+Aire de stationnement extérieure.
 
 **Ombrière** :
 Structure qui couvre des places de stationnement et porte des panneaux photovoltaïques.
 
-**Puissance installable** :
-Puissance crête, en kWc, qu'on peut poser sur une toiture ou un parking, estimée à partir de sa surface utile.
-
-**Productible** :
-Énergie qu'une installation produirait en un an, en kWh, selon l'ensoleillement du lieu.
+**Unité foncière** :
+Ensemble de parcelles contiguës appartenant au même propriétaire.
 
 **Installation existante** :
 Panneaux déjà posés, connus par un registre ou repérés par une détection.
@@ -41,8 +55,13 @@ Panneaux déjà posés, connus par un registre ou repérés par une détection.
 **Détection** :
 Objet repéré par vision par ordinateur sur une image aérienne (panneaux, ombrière, parking), avec un niveau de confiance.
 
-**Tri de masse** :
-Filtrer tous les sites d'un territoire sur des critères, puis classer ceux qui restent.
+### Critères du solaire
+
+**Puissance installable** :
+Puissance crête, en kWc, qu'on peut poser sur une toiture ou un parking, estimée à partir de sa surface utile.
+
+**Productible** :
+Énergie qu'une installation produirait en un an, en kWh, selon l'ensoleillement du lieu.
 
 ### Propriété et occupation
 
@@ -57,7 +76,7 @@ Lieu d'activité d'une organisation, identifié par son numéro national (SIRET 
 Organisation qui détient un droit sur une parcelle ou un bâtiment : pleine propriété, bail à construction, emphytéose…
 
 **Occupant** :
-Établissement qui exerce son activité sur un site, souvent comme locataire.
+Établissement qui exerce son activité dans un bâtiment ou sur un parking, souvent comme locataire.
 
 ### Réseau électrique
 
@@ -83,7 +102,7 @@ Une valeur sur une entité, accompagnée de sa source, de sa date, de sa méthod
 _À éviter_ : donnée, information (trop vagues)
 
 **Modèle commun** :
-La liste des entités et de leurs attributs, identique dans tous les pays.
+La liste des entités et de leurs attributs, identique dans tous les pays et pour tous les cas d'usage.
 
 **Mappage** :
 Pour un pays, la correspondance entre chaque attribut du modèle commun et la source qui le remplit.
@@ -94,16 +113,13 @@ Part des objets ou du territoire pour laquelle un attribut est connu dans un pay
 **Couche OSM** :
 Les données issues d'OpenStreetMap, gardées à part du reste à cause de leur licence (ODbL).
 
-**Index de recherche** :
-Table pré-calculée, une ligne par site, sur laquelle tourne le tri de masse.
-
 ## Relations
 
 - Un **Client** emploie un ou plusieurs **Prospecteurs**.
 - Un **Agent IA** interroge Radianz pour le compte d'un **Prospecteur**.
-- Un **Prospecteur** cherche des **Toitures** et des **Parkings**.
-- Une **Toiture** appartient à un bâtiment ; un bâtiment ou un **Parking** repose sur une ou plusieurs parcelles.
-- Une parcelle a zéro, un ou plusieurs **Propriétaires** connus ; un site a zéro, un ou plusieurs **Occupants**.
+- Un **Cas d'usage** déclare quels objets peuvent être des **Sites**, calcule leurs **Critères** et les range dans son **Index de recherche**.
+- Une **Toiture** appartient à un bâtiment ; un bâtiment ou un **Parking** repose sur une ou plusieurs parcelles ; une **Unité foncière** regroupe des parcelles.
+- Une parcelle a zéro, un ou plusieurs **Propriétaires** connus ; un bâtiment ou un parking a zéro, un ou plusieurs **Occupants**.
 - Une installation jusqu'à 250 kVA se raccorde à un **Poste HTA/BT** ; au-delà, au réseau HTA, dans la limite de la **Capacité d'accueil** du **Poste source**.
 - Chaque attribut d'une entité est un **Fait**. Le **Mappage** d'un pays dit quelle **Source** fournit chaque fait.
 
@@ -116,8 +132,8 @@ Table pré-calculée, une ligne par site, sur laquelle tourne le tri de masse.
 
 ## Ambiguïtés signalées
 
-- **« Développeur »** a trois sens dans ce projet : développeur photovoltaïque, développeur logiciel, développeur d'agents IA. Résolu : on ne l'emploie jamais seul.
-- **« Site »** : proposition en discussion, « une toiture ou un parking candidat ». À confirmer.
+- **« Développeur »** a quatre sens dans ce projet : développeur photovoltaïque, développeur foncier, développeur logiciel, développeur d'agents IA. Résolu : on ne l'emploie jamais seul.
+- **« Site »** : résolu. Ce n'est pas une entité du modèle commun, mais le rôle qu'un cas d'usage donne à un objet (toiture, parking, parcelle, unité foncière).
 - **Propriétaire et occupant** sont deux notions distinctes : un hypermarché occupe souvent un bâtiment qui appartient à une foncière.
 - **Raccordement** : résolu. Jusqu'à 250 kVA, la contrainte est au poste HTA/BT ; au-delà, au poste source.
 - **« Entreprise »** désigne tantôt l'organisation, tantôt l'établissement. À éviter au profit de ces deux termes.

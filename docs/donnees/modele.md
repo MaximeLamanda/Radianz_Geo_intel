@@ -1,8 +1,8 @@
 # Modèle de données commun
 
-**Statut** : proposition du 1er décembre 2026, issue de la [recherche](recherche/README.md). Les points marqués **(à trancher)** sont discutés dans la séance de cadrage. Chaque décision prise est consignée dans un ADR.
+**Statut** : proposition du 1er décembre 2026, issue de la [recherche](recherche/README.md). Les points marqués **(à trancher)** ou **(proposé)** sont discutés dans la séance de cadrage. Chaque décision prise est consignée dans un ADR.
 
-Voir aussi : le [mappage par pays](mappage.md), le [catalogue des sources françaises](sources-france.md) et l'[ADR-0001](../adr/0001-modele-commun-multi-pays.md).
+Voir aussi : le [mappage par pays](mappage.md), le [catalogue des sources françaises](sources-france.md), l'[ADR-0001](../adr/0001-modele-commun-multi-pays.md) (un modèle pour tous les pays) et l'[ADR-0002](../adr/0002-modele-independant-des-cas-d-usage.md) (un modèle pour tous les cas d'usage).
 
 ## Ce que la recherche impose
 
@@ -16,17 +16,26 @@ Voir aussi : le [mappage par pays](mappage.md), le [catalogue des sources franç
 ## Principes
 
 1. **Entités communes, sources nationales** ([ADR-0001](../adr/0001-modele-commun-multi-pays.md)). Le modèle est le même partout ; le mappage de chaque pays dit quelle source remplit quel attribut.
-2. **Le site est l'unité de prospection (à trancher).** C'est une toiture ou un parking, pas une parcelle. Un hypermarché repose souvent sur plusieurs parcelles, et une parcelle de zone d'activités porte souvent plusieurs bâtiments.
-3. **Un concept, plusieurs codes.** Un attribut porte un nom neutre (`flood_hazard_zone`, `legal_form`). Sa valeur garde le code d'origine et son schéma, par exemple `{code: "AC1", scheme: "FR:SUP", label: "Monument historique"}`. Aucune norme nationale n'apparaît dans les noms de champs.
-4. **Chaque valeur est un fait sourcé** : valeur, unité, source et version, millésime, date de lecture, méthode, confiance, licence (voir plus bas).
-5. **L'absence est une réponse.** `absent` (la source dit qu'il n'y a rien), `unknown` (aucune source) et `failed` (source injoignable) sont trois statuts distincts. Un zéro ne sert jamais à dire « inconnu ».
-6. **Les liens entre entités sont qualifiés.** Chaque lien dit comment il a été établi (identifiant partagé, intersection géométrique, déclaration) et avec quelle confiance, par exemple la part de la surface d'un parking posée sur une parcelle.
-7. **Les identifiants sont typés par pays et par schéma** : `FR:IDU:…`, `FR:RNB:…`, `FR:SIREN:…`, `ES:RC:…`. Les identifiants instables, comme ceux d'Overture (6,55 % des lieux renouvelés en novembre 2026), servent de références, jamais de pivot.
-8. **Les nomenclatures européennes servent de pivot** : formes juridiques ISO 20275 (ELF), activités NACE, unités SI. Le code national est conservé à côté.
-9. **La licence est suivie champ par champ, et OpenStreetMap est isolé (à trancher).** Voir la section Licences.
-10. **Deux niveaux de service (à trancher)** : un index de recherche léger servi par le VPS, et des référentiels complets traités ailleurs ou interrogés à la demande.
+2. **Le modèle commun ne connaît aucun métier** ([ADR-0002](../adr/0002-modele-independant-des-cas-d-usage.md)). Il décrit le territoire. Chaque cas d'usage (solaire, développement foncier…) déclare ses sites, ses critères et son index de recherche.
+3. **Une entité n'entre dans le modèle commun que si un cas d'usage déclaré en a besoin (proposé).** Le modèle grandit cas d'usage par cas d'usage, sans chercher à tout décrire d'avance.
+4. **Un concept, plusieurs codes.** Un attribut porte un nom neutre (`flood_hazard_zone`, `legal_form`). Sa valeur garde le code d'origine et son schéma, par exemple `{code: "AC1", scheme: "FR:SUP", label: "Monument historique"}`. Aucune norme nationale n'apparaît dans les noms de champs.
+5. **Chaque valeur est un fait sourcé** : valeur, unité, source et version, millésime, date de lecture, méthode, confiance, licence (voir plus bas).
+6. **L'absence est une réponse.** `absent` (la source dit qu'il n'y a rien), `unknown` (aucune source) et `failed` (source injoignable) sont trois statuts distincts. Un zéro ne sert jamais à dire « inconnu ».
+7. **Les liens entre entités sont qualifiés.** Chaque lien dit comment il a été établi (identifiant partagé, intersection géométrique, déclaration) et avec quelle confiance, par exemple la part de la surface d'un parking posée sur une parcelle.
+8. **Les identifiants sont typés par pays et par schéma** : `FR:IDU:…`, `FR:RNB:…`, `FR:SIREN:…`, `ES:RC:…`. Les identifiants instables, comme ceux d'Overture (6,55 % des lieux renouvelés en novembre 2026), servent de références, jamais de pivot.
+9. **Les nomenclatures européennes servent de pivot** : formes juridiques ISO 20275 (ELF), activités NACE, unités SI. Le code national est conservé à côté.
+10. **La licence est suivie champ par champ, et OpenStreetMap est isolé (à trancher).** Voir la section Licences.
+11. **Deux niveaux de service (à trancher)** : des index de recherche légers servis par le VPS, et des référentiels complets traités ailleurs ou interrogés à la demande.
 
 Convention : les noms techniques (attributs, valeurs énumérées) sont en anglais `snake_case`, car le produit vise plusieurs pays. La documentation reste en français.
+
+## Trois niveaux
+
+| Niveau | Rôle | Solaire | Développement foncier |
+|---|---|---|---|
+| **Modèle commun** | Décrire le territoire, sans métier | toitures, parkings, parcelles, organisations, postes électriques… | parcelles, bâtiments, zones d'urbanisme, ventes, permis… |
+| **Cas d'usage** | Déclarer les sites et calculer les critères | sites : toitures et parkings ; critères : puissance installable, panneaux existants, propriétaire… | sites : parcelles et unités foncières ; critères : surface libre, zonage, dernière vente, propriétaire… |
+| **Index de recherche** | Une table par cas d'usage, une ligne par site, critères déjà calculés | de quelques centaines de milliers à deux millions de lignes en France | des dizaines de millions de parcelles en France : à dimensionner |
 
 ## Couches de traitement
 
@@ -35,33 +44,71 @@ Convention : les noms techniques (attributs, valeurs énumérées) sont en angla
 | **Brut** | Les fichiers tels que téléchargés, par source et par millésime, avec une copie de la licence du jour | Stockage de fichiers, hors VPS |
 | **National** | Par pays : données nettoyées, typées, reprojetées, avec leurs identifiants nationaux | Machine de calcul, hors VPS |
 | **Commun** | Les entités du modèle, leurs faits sourcés et leurs liens qualifiés | Machine de calcul, hors VPS |
-| **Index de recherche** | Une ligne par site, avec tous les critères du tri de masse déjà calculés | VPS |
+| **Index de recherche** | Un index par cas d'usage, une ligne par site | VPS |
 | **Couche OSM** | Les données OpenStreetMap et leurs dérivés, publiés sous ODbL | À part du reste |
 
-Ordre de grandeur de l'index pour la France : de quelques centaines de milliers à deux millions de sites. Pour repère, l'Occitanie compte 69 129 bâtiments de plus de 1 000 m² d'emprise, et la France 86 848 parkings de plus de 1 500 m² (couche de la Géoplateforme). L'index tient largement sur le VPS ; les référentiels complets, non.
+Pour repère côté solaire : l'Occitanie compte 69 129 bâtiments de plus de 1 000 m² d'emprise, et la France 86 848 parkings de plus de 1 500 m² (couche de la Géoplateforme). Cet index tient largement sur le VPS ; les référentiels complets, non.
 
-## Entités
+## Entités du modèle commun
 
-| Entité | Définition | Attributs principaux | Identifiant |
-|---|---|---|---|
-| **Site** | Surface candidate à une installation photovoltaïque : une toiture ou un parking. Unité des résultats de recherche | `site_type` (`roof`, `parking`), `usable_area` (m²), `installable_capacity` (kWc), `annual_yield` (kWh/an), `existing_pv` (`yes`, `no`, `unknown`), `owner_status`, `grid_connection_level` (BT, HTA), `constraints` | `RZ:SITE:<uuid>` |
-| **Bâtiment** | Construction couverte | `footprint_area` (m²), `height` (m), `building_use`, `roof_material`, `construction_year` | national (FR : RNB) |
-| **Toiture** | Toit d'un bâtiment. Version 0 : une toiture par bâtiment ; les pans viendront avec le LiDAR | `roof_area` (m²), `slope` (°), `azimuth` (°), `usable_area` (m²), méthode (forfait ou LiDAR) | `<id du bâtiment>#roof-1` |
-| **Parking** | Aire de stationnement extérieure | `area` (m²), `parking_type` (`surface`, `multi_storey`, `underground`), `has_canopy` | national s'il existe, sinon `RZ:PARKING:<uuid>` |
-| **Parcelle** | Unité du cadastre | `area` (m²), `cadastral_reference` | national (FR : IDU) |
-| **Droit** | Lien entre une parcelle (ou un local) et une organisation | `right_type` (pleine propriété, bail à construction, emphytéose, gestionnaire…), `valid_at` | — |
-| **Organisation** | Personne morale : société, association, personne publique | `name`, `legal_form` (ELF + code national), `activity` (NACE + code national), `status` (active, cessée), `headcount_band`, `is_company`, `is_public_body` | national (FR : SIREN) ; LEI s'il existe |
-| **Établissement** | Lieu d'activité d'une organisation, souvent l'occupant d'un site | `activity`, `status`, position | national (FR : SIRET) |
-| **Adresse** | Adresse normalisée | position, qualité du géocodage | national (FR : identifiant BAN) |
-| **Unité administrative** | Commune, département, région… | `level`, `national_code`, codes NUTS et LAU | code national (FR : code INSEE) |
-| **Poste électrique** | Poste source, poste HTA/BT ou poste de transport | `substation_type`, `voltage` (kV), `operator`, code du gestionnaire | national (FR : code poste RTE à 5 caractères) |
-| **Capacité réseau** | Capacité d'accueil publiée pour un poste ou pour une zone | valeur (MW) **ou** classe (disponible, saturé…), géométrie ponctuelle **ou** zonale, `indicative` | — |
-| **Installation de production** | Installation photovoltaïque existante, connue par un registre | `capacity` (kWc), `commissioning_date`, niveau d'agrégation | registre national |
-| **Détection** | Objet repéré par vision par ordinateur sur une image aérienne | `detected_object` (`pv_panels`, `canopy`, `parking`), `confidence`, version du modèle, date de l'image | `RZ:DET:<uuid>` |
-| **Zone réglementaire** | Patrimoine, risque, protection de la nature, urbanisme | `zone_category` (concept commun), code national (ex. `FR:SUP:AC1`), `solar_effect` (`blocking`, `to_check`, `none`) | national |
-| **Ensoleillement** | Ressource solaire d'un point ou d'une maille | `irradiation` (kWh/m²/an), `specific_yield` (kWh/kWc/an) | — |
+Colonne « Cas d'usage » : **S** solaire, **F** développement foncier.
 
-Plus tard, selon les cibles : Occupation du sol, Transaction, Autorisation d'urbanisme, Point d'intérêt.
+| Entité | Définition | Attributs principaux | Identifiant | Cas d'usage |
+|---|---|---|---|---|
+| **Parcelle** | Unité du cadastre | `area` (m²), `cadastral_reference` | national (FR : IDU) | S, F |
+| **Unité foncière** | Ensemble de parcelles contiguës appartenant au même propriétaire | `area` (m²), nombre de parcelles | `RZ:UF:<uuid>` | F |
+| **Bâtiment** | Construction couverte | `footprint_area` (m²), `height` (m), `building_use`, `roof_material`, `construction_year` | national (FR : RNB) | S, F |
+| **Toiture** | Toit d'un bâtiment. Version 0 : une toiture par bâtiment ; les pans viendront avec le LiDAR | `roof_area` (m²), `slope` (°), `azimuth` (°), `existing_pv` (`yes`, `no`, `unknown`) | `<id du bâtiment>#roof-1` | S |
+| **Parking** | Aire de stationnement extérieure | `area` (m²), `parking_type` (`surface`, `multi_storey`, `underground`), `has_canopy` | national s'il existe, sinon `RZ:PARKING:<uuid>` | S |
+| **Droit** | Lien entre une parcelle (ou un local) et une organisation | `right_type` (pleine propriété, bail à construction, emphytéose, gestionnaire…), `valid_at` | — | S, F |
+| **Organisation** | Personne morale : société, association, personne publique | `name`, `legal_form` (ELF + code national), `activity` (NACE + code national), `status` (active, cessée), `headcount_band`, `is_company`, `is_public_body` | national (FR : SIREN) ; LEI s'il existe | S, F |
+| **Établissement** | Lieu d'activité d'une organisation, souvent l'occupant d'un bâtiment ou d'un parking | `activity`, `status`, position | national (FR : SIRET) | S, F |
+| **Adresse** | Adresse normalisée | position, qualité du géocodage | national (FR : identifiant BAN) | S, F |
+| **Unité administrative** | Commune, département, région… | `level`, `national_code`, codes NUTS et LAU | code national (FR : code INSEE) | S, F |
+| **Zone réglementaire** | Urbanisme, patrimoine, risque, protection de la nature | `zone_category` (concept commun), code national (ex. `FR:SUP:AC1`, zone `AU` d'un PLU), règles propres au pays | national | S, F |
+| **Transaction** | Vente d'un bien (FR : DVF) | `date`, `price`, `property_type`, `area` | national | F |
+| **Autorisation d'urbanisme** | Permis de construire, d'aménager, de démolir… | `permit_type`, `date`, `status`, demandeur s'il est une personne morale | national | F |
+| **Poste électrique** | Poste source, poste HTA/BT ou poste de transport | `substation_type`, `voltage` (kV), `operator`, code du gestionnaire | national (FR : code poste RTE à 5 caractères) | S |
+| **Capacité réseau** | Capacité d'accueil publiée pour un poste ou pour une zone | valeur (MW) **ou** classe (disponible, saturé…), géométrie ponctuelle **ou** zonale, `indicative` | — | S |
+| **Installation de production** | Installation photovoltaïque existante, connue par un registre | `capacity` (kWc), `commissioning_date`, niveau d'agrégation | registre national | S |
+| **Détection** | Objet repéré par vision par ordinateur sur une image aérienne | `detected_object` (`pv_panels`, `canopy`, `parking`), `confidence`, version du modèle, date de l'image | `RZ:DET:<uuid>` | S |
+| **Ensoleillement** | Ressource solaire d'un point ou d'une maille | `irradiation` (kWh/m²/an), `specific_yield` (kWh/kWc/an) | — | S |
+
+Le modèle ne contient ni `installable_capacity` ni « constructibilité » : ce sont des critères, calculés par un cas d'usage.
+
+## Cas d'usage
+
+### Solaire en toiture et parking (premier cas d'usage)
+
+- **Sites** : toitures et parkings.
+- **Critères** :
+  - surface utile, puissance installable (kWc), productible (kWh/an) ;
+  - panneaux ou ombrières existants ;
+  - statut du propriétaire (société identifiée, personne publique, inconnu) et occupant ;
+  - niveau de raccordement (BT ou HTA), poste électrique et capacité réseau ;
+  - effet des zones réglementaires sur le solaire (`blocking`, `to_check`, `none`), par exemple « à vérifier » dans le périmètre d'un monument historique.
+- **Requête de référence** : voir le [cadrage](../cadrage.md).
+
+### Développement foncier (envisagé)
+
+- **Sites** : parcelles et unités foncières.
+- **Critères possibles** : surface, part non bâtie, zonage d'urbanisme, risques, dernière vente et son prix, permis récents à proximité, propriétaire personne morale ou non identifié, desserte.
+- **Limites connues** :
+  - les propriétaires sont souvent des particuliers : leur identité n'est pas publique, et Radianz ne l'expose pas (statut « non identifié ») ;
+  - une unité foncière suppose de connaître le propriétaire : on ne peut la calculer que pour les personnes morales ;
+  - les règles du PLU (hauteur, emprise…) sont locales et difficiles à normaliser, même en France ;
+  - les conditions d'utilisation de DVF interdisent de ré-identifier les personnes.
+
+### Autres cas d'usage possibles
+
+Stockage par batteries, bornes de recharge, data centers : ils réutilisent les parcelles, le réseau électrique et les organisations. Ce sont les cibles du critère de pivot (voir le [cadrage](../cadrage.md)).
+
+## Critères partagés
+
+Un critère utile à plusieurs cas d'usage est calculé une seule fois. Exemples :
+- distance au poste électrique : solaire, batteries, data centers ;
+- propriétaire personne morale : solaire, foncier ;
+- contraintes de patrimoine et de risques : tous les cas d'usage.
 
 ## Liens
 
@@ -70,14 +117,16 @@ Plus tard, selon les cibles : Occupation du sol, Transaction, Autorisation d'urb
 | Toiture → Bâtiment | construction | — |
 | Bâtiment → Parcelles | intersection géométrique (le RNB et la BDNB la précalculent en France) | part de l'emprise sur chaque parcelle |
 | Parking → Parcelles | intersection géométrique (aucun identifiant n'existe) | part de la surface sur chaque parcelle |
+| Unité foncière → Parcelles | contiguïté et même propriétaire | — |
 | Parcelle → Organisation, via un Droit | identifiant partagé (FR : IDU → SIREN) | type de droit, millésime |
-| Site → Établissement occupant | position de l'établissement dans l'emprise | distance, nombre de candidats |
-| Site → Poste électrique | rattachement de la commune à ses postes (FR : registre national des installations) ou distance | méthode, distance |
-| Site → Détection | intersection géométrique | confiance de la détection |
+| Bâtiment ou Parking → Établissement occupant | position de l'établissement dans l'emprise | distance, nombre de candidats |
+| Transaction ou Autorisation d'urbanisme → Parcelles | identifiant partagé (FR : IDU) | — |
+| Objet → Poste électrique | rattachement de la commune à ses postes (FR : registre national des installations) ou distance | méthode, distance |
+| Objet → Détection | intersection géométrique | confiance de la détection |
 
 ## L'enveloppe d'un fait
 
-Proposition, à confronter à la conception du MCP. Exemple fictif :
+Proposition, à confronter à la conception du MCP. Exemple fictif, sur un critère du cas d'usage solaire :
 
 ```json
 {
@@ -142,10 +191,10 @@ Proposition issue de l'analyse de l'ODbL et des lignes directrices de l'OSMF (d�
 
 Elles sont traitées une par une dans la séance de cadrage :
 
-1. Le site comme unité de prospection.
+1. Le calendrier du développement foncier : le rendre seulement possible, ou le construire aussi ?
 2. L'architecture de licence.
 3. La reformulation du critère réseau de la requête de référence.
-4. Les identifiants, et la stabilité des sites d'un millésime à l'autre.
+4. Les identifiants, et la stabilité des objets d'un millésime à l'autre.
 5. La granularité de la provenance.
 6. Le partage entre index de recherche et référentiels.
 7. Propriétaire ou occupant : qui le prospecteur doit-il contacter ?
