@@ -2,7 +2,7 @@
 
 **Statut** : proposition du 1er décembre 2026, issue de la [recherche](recherche/README.md). Les points marqués **(à trancher)** ou **(proposé)** sont discutés dans la séance de cadrage. Chaque décision prise est consignée dans un ADR.
 
-Voir aussi : le [mappage par pays](mappage.md), le [catalogue des sources françaises](sources-france.md), l'[ADR-0001](../adr/0001-modele-commun-multi-pays.md) (un modèle pour tous les pays) et l'[ADR-0002](../adr/0002-modele-independant-des-cas-d-usage.md) (un modèle pour tous les cas d'usage).
+Voir aussi : le [mappage par pays](mappage.md), le [catalogue des sources françaises](sources-france.md), l'[ADR-0001](../adr/0001-modele-commun-multi-pays.md) (un modèle pour tous les pays), l'[ADR-0002](../adr/0002-modele-independant-des-cas-d-usage.md) (un modèle pour tous les cas d'usage) et l'[ADR-0003](../adr/0003-parcelle-pivot-et-liens.md) (la parcelle comme pivot).
 
 ## Ce que la recherche impose
 
@@ -17,15 +17,16 @@ Voir aussi : le [mappage par pays](mappage.md), le [catalogue des sources franç
 
 1. **Entités communes, sources nationales** ([ADR-0001](../adr/0001-modele-commun-multi-pays.md)). Le modèle est le même partout ; le mappage de chaque pays dit quelle source remplit quel attribut.
 2. **Le modèle commun ne connaît aucun métier** ([ADR-0002](../adr/0002-modele-independant-des-cas-d-usage.md)). Il décrit le territoire. Chaque cas d'usage (solaire, développement foncier…) déclare ses sites, ses critères et son index de recherche.
-3. **Une entité n'entre dans le modèle commun que si un cas d'usage déclaré en a besoin (proposé).** Le modèle grandit cas d'usage par cas d'usage, sans chercher à tout décrire d'avance.
-4. **Un concept, plusieurs codes.** Un attribut porte un nom neutre (`flood_hazard_zone`, `legal_form`). Sa valeur garde le code d'origine et son schéma, par exemple `{code: "AC1", scheme: "FR:SUP", label: "Monument historique"}`. Aucune norme nationale n'apparaît dans les noms de champs.
-5. **Chaque valeur est un fait sourcé** : valeur, unité, source et version, millésime, date de lecture, méthode, confiance, licence (voir plus bas).
-6. **L'absence est une réponse.** `absent` (la source dit qu'il n'y a rien), `unknown` (aucune source) et `failed` (source injoignable) sont trois statuts distincts. Un zéro ne sert jamais à dire « inconnu ».
-7. **Les liens entre entités sont qualifiés.** Chaque lien dit comment il a été établi (identifiant partagé, intersection géométrique, déclaration) et avec quelle confiance, par exemple la part de la surface d'un parking posée sur une parcelle.
-8. **Les identifiants sont typés par pays et par schéma** : `FR:IDU:…`, `FR:RNB:…`, `FR:SIREN:…`, `ES:RC:…`. Les identifiants instables, comme ceux d'Overture (6,55 % des lieux renouvelés en novembre 2026), servent de références, jamais de pivot.
-9. **Les nomenclatures européennes servent de pivot** : formes juridiques ISO 20275 (ELF), activités NACE, unités SI. Le code national est conservé à côté.
-10. **La licence est suivie champ par champ, et OpenStreetMap est isolé (à trancher).** Voir la section Licences.
-11. **Deux niveaux de service (à trancher)** : des index de recherche légers servis par le VPS, et des référentiels complets traités ailleurs ou interrogés à la demande.
+3. **La parcelle est le pivot des jointures, et les sites naissent des liens entre parcelles** ([ADR-0003](../adr/0003-parcelle-pivot-et-liens.md)). Voir la section « Parcelles, liens et sites ».
+4. **Une entité n'entre dans le modèle commun que si un cas d'usage déclaré en a besoin (proposé).** Le modèle grandit cas d'usage par cas d'usage, sans chercher à tout décrire d'avance.
+5. **Un concept, plusieurs codes.** Un attribut porte un nom neutre (`flood_hazard_zone`, `legal_form`). Sa valeur garde le code d'origine et son schéma, par exemple `{code: "AC1", scheme: "FR:SUP", label: "Monument historique"}`. Aucune norme nationale n'apparaît dans les noms de champs.
+6. **Chaque valeur est un fait sourcé** : valeur, unité, source et version, millésime, date de lecture, méthode, confiance, licence (voir plus bas).
+7. **L'absence est une réponse.** `absent` (la source dit qu'il n'y a rien), `unknown` (aucune source) et `failed` (source injoignable) sont trois statuts distincts. Un zéro ne sert jamais à dire « inconnu ».
+8. **Les liens entre entités sont qualifiés.** Chaque lien dit comment il a été établi (identifiant partagé, intersection géométrique, déclaration) et avec quelle confiance, par exemple la part de la surface d'un parking posée sur une parcelle.
+9. **Les identifiants sont typés par pays et par schéma** : `FR:IDU:…`, `FR:RNB:…`, `FR:SIREN:…`, `ES:RC:…`. Les identifiants instables, comme ceux d'Overture (6,55 % des lieux renouvelés en novembre 2026), servent de références, jamais de pivot.
+10. **Les nomenclatures européennes servent de pivot** : formes juridiques ISO 20275 (ELF), activités NACE, unités SI. Le code national est conservé à côté.
+11. **La licence est suivie champ par champ, et OpenStreetMap est isolé (à trancher).** Voir la section Licences.
+12. **Deux niveaux de service (à trancher)** : des index de recherche légers servis par le VPS, et des référentiels complets traités ailleurs ou interrogés à la demande.
 
 Convention : les noms techniques (attributs, valeurs énumérées) sont en anglais `snake_case`, car le produit vise plusieurs pays. La documentation reste en français.
 
@@ -76,6 +77,30 @@ Colonne « Cas d'usage » : **S** solaire, **F** développement foncier.
 
 Le modèle ne contient ni `installable_capacity` ni « constructibilité » : ce sont des critères, calculés par un cas d'usage.
 
+## Parcelles, liens et sites
+
+Décidé par l'[ADR-0003](../adr/0003-parcelle-pivot-et-liens.md).
+
+- **La parcelle est le pivot des jointures.** Propriétaires, ventes, permis, zonages et servitudes s'y rattachent par la référence cadastrale.
+- **Les objets physiques restent des entités**, reliées aux parcelles avec la part de leur surface sur chacune. Exemple : une parcelle de zone d'activités porte huit bâtiments, dont deux ont des panneaux. Si les toitures devenaient des attributs de la parcelle, le critère « sans panneaux » deviendrait faux.
+- **Deux parcelles sont liées quand elles partagent quelque chose**, et le lien passe par l'objet partagé :
+
+  | Lien | Ce qui est partagé | Exemple |
+  |---|---|---|
+  | Bâtiment | un bâtiment à cheval sur plusieurs parcelles | un entrepôt construit sur trois parcelles |
+  | Parking | un parking à cheval sur plusieurs parcelles | le parking d'un centre commercial sur six parcelles et trois propriétaires |
+  | Propriétaire proche | une organisation et une limite commune | l'unité foncière d'une société |
+  | Propriétaire lointain | une organisation | les douze entrepôts d'un logisticien dans la région |
+  | Contiguïté | une limite commune | deux parcelles voisines de propriétaires différents |
+
+  Ces liens ne sont pas stockés deux à deux : une organisation qui possède 3 000 parcelles créerait 4,5 millions de liens. On les obtient en passant par l'objet partagé.
+- **Un site est un assemblage**, selon une règle propre à chaque cas d'usage :
+  - foncier : l'unité foncière (parcelles contiguës d'un même propriétaire), étendue aux parcelles qui portent un même bâtiment ;
+  - solaire : la toiture ou le parking, avec les parcelles qu'il recouvre et leurs propriétaires.
+- **Le portefeuille** d'une organisation est l'ensemble de ses parcelles, contiguës ou non. En solaire, il permet d'aborder une société pour douze toitures d'un coup ; en foncier, de voir tout ce qu'un propriétaire détient.
+- **La filiation** relie une parcelle à celles qui la remplacent après une division ou une fusion. Sans elle, les ventes et les permis enregistrés sous l'ancienne référence se perdent. Elle est à reconstituer par comparaison géométrique entre millésimes, faute de filiation ouverte connue (à vérifier).
+- **Limite** : l'unité foncière et le portefeuille ne se calculent que pour les organisations. Les parcelles des particuliers restent sans propriétaire identifié.
+
 ## Cas d'usage
 
 ### Solaire en toiture et parking (premier cas d'usage)
@@ -89,9 +114,10 @@ Le modèle ne contient ni `installable_capacity` ni « constructibilité » : ce
   - effet des zones réglementaires sur le solaire (`blocking`, `to_check`, `none`), par exemple « à vérifier » dans le périmètre d'un monument historique.
 - **Requête de référence** : voir le [cadrage](../cadrage.md).
 
-### Développement foncier (envisagé)
+### Développement foncier (construit en parallèle du solaire)
 
 - **Sites** : parcelles et unités foncières.
+- **Premier client et requête de référence** : à définir.
 - **Critères possibles** : surface, part non bâtie, zonage d'urbanisme, risques, dernière vente et son prix, permis récents à proximité, propriétaire personne morale ou non identifié, desserte.
 - **Limites connues** :
   - les propriétaires sont souvent des particuliers : leur identité n'est pas publique, et Radianz ne l'expose pas (statut « non identifié ») ;
@@ -121,6 +147,7 @@ Un critère utile à plusieurs cas d'usage est calculé une seule fois. Exemples
 | Parcelle → Organisation, via un Droit | identifiant partagé (FR : IDU → SIREN) | type de droit, millésime |
 | Bâtiment ou Parking → Établissement occupant | position de l'établissement dans l'emprise | distance, nombre de candidats |
 | Transaction ou Autorisation d'urbanisme → Parcelles | identifiant partagé (FR : IDU) | — |
+| Parcelle → Parcelles qui la remplacent (filiation) | comparaison géométrique entre millésimes | part de recouvrement |
 | Objet → Poste électrique | rattachement de la commune à ses postes (FR : registre national des installations) ou distance | méthode, distance |
 | Objet → Détection | intersection géométrique | confiance de la détection |
 
@@ -191,7 +218,7 @@ Proposition issue de l'analyse de l'ODbL et des lignes directrices de l'OSMF (d�
 
 Elles sont traitées une par une dans la séance de cadrage :
 
-1. Le calendrier du développement foncier : le rendre seulement possible, ou le construire aussi ?
+1. Le premier client et la requête de référence du développement foncier.
 2. L'architecture de licence.
 3. La reformulation du critère réseau de la requête de référence.
 4. Les identifiants, et la stabilité des objets d'un millésime à l'autre.
@@ -199,3 +226,4 @@ Elles sont traitées une par une dans la séance de cadrage :
 6. Le partage entre index de recherche et référentiels.
 7. Propriétaire ou occupant : qui le prospecteur doit-il contacter ?
 8. Le format du mappage : un document, ou un fichier déclaratif lu par le code.
+9. La filiation des parcelles : existe-t-il une source ouverte, ou faut-il la reconstituer ?

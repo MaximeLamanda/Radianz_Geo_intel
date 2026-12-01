@@ -8,7 +8,11 @@ Rassembler les données publiques géographiques de plusieurs pays dans une seul
 
 Cette couche sert plusieurs cas d'usage avec le même modèle de données : le solaire en toiture et parking d'abord, puis le développement foncier ou d'autres métiers ([ADR-0002](adr/0002-modele-independant-des-cas-d-usage.md)).
 
-## Premier marché
+## Cas d'usage
+
+Deux cas d'usage sont construits en parallèle sur le même modèle de données (décision du 1er décembre 2026).
+
+### 1. Solaire en toiture et parking (premier marché)
 
 **Cible** : les équipes de prospection solaire qui cherchent des toitures et des parkings d'entreprises à équiper (installateurs et développeurs photovoltaïques).
 
@@ -28,15 +32,27 @@ Les seuils et la région sont des exemples ; la région pilote reste à choisir.
 4. **Transposable à d'autres pays** : toiture, parking, réseau électrique et ensoleillement sont des critères communs à toute l'Europe, et la directive européenne sur la performance énergétique des bâtiments (EPBD, art. 10) crée la même demande partout. Les données, elles, diffèrent d'un pays à l'autre (voir le [mappage](donnees/mappage.md)).
 5. **Le tri de masse est le besoin central** : les prospecteurs veulent des listes de centaines de sites, pas une fiche à la fois.
 
-**Écartés comme premier marché** (pas définitivement)
+### 2. Développement foncier (construit en parallèle)
 
-- **Promoteurs immobiliers** : concurrent installé (Kel Foncier), besoin de données sur les particuliers, règles d'urbanisme propres à chaque pays.
+**Pourquoi maintenant** : c'est la même logique que le solaire. Les deux reposent sur la parcelle et ses liens ([ADR-0003](adr/0003-parcelle-pivot-et-liens.md)) et partagent le même socle : parcelles, propriétaires, bâtiments, zonages. La page d'accueil de Radianz montre d'ailleurs déjà des terrains à bâtir.
+
+**Limites connues** :
+- les propriétaires de terrains sont souvent des particuliers, que Radianz n'identifie pas ;
+- Kel Foncier est installé depuis dix ans, avec 30 cartographes et 7 anciens instructeurs de permis ;
+- les règles du PLU sont locales et difficiles à rendre comparables.
+
+**Premier client et requête de référence** : à définir.
+
+### Écartés pour l'instant
+
 - **Développeurs d'agents IA** (le modèle de Mireye) : bon canal de distribution grâce au MCP, mais petits contrats et besoin d'une large couverture avant de payer.
 - **Clients de l'agence** : chiffre d'affaires rapide, mais pas un produit.
 
 ## Critères de réussite
 
 Hypothèse de départ : un fondateur seul ou presque, financé par l'activité d'agence.
+
+Ces critères portent sur le solaire. Ceux du développement foncier seront fixés avec sa requête de référence.
 
 **1er mars 2027 : « ça marche pour de vrai »**
 - La requête de référence fonctionne via le MCP sur une région pilote : réponse en moins de 30 secondes, liste exportable.
@@ -78,6 +94,8 @@ Hypothèse de départ : un fondateur seul ou presque, financé par l'activité d
 6. **Propriétaire identifiable pour la moitié des grands bâtiments au mieux** : 49,9 % des bâtiments de plus de 1 000 m² en Occitanie ont un propriétaire personne morale connu, personnes publiques comprises. Seuls la France et le Royaume-Uni publient ce lien en open data.
 7. **Marché des toitures de 100 à 500 kWc passé à l'appel d'offres** depuis septembre 2025 : à la 2e période, 288 MWc ont été retenus sur 963 MWc déposés.
 8. **Changement de nomenclature** : la NAF 2025 remplace la NAF rév. 2 dans Sirene en janvier 2027.
+9. **Deux cas d'usage avant le premier jalon** : construire le solaire et le foncier en parallèle d'ici le 1er mars 2027, en étant seul ou presque, risque de disperser l'effort. Le socle commun (parcelles, propriétaires, bâtiments) limite ce risque, car il n'est construit qu'une fois.
+10. **Index foncier à dimensionner** : il compterait des dizaines de millions de parcelles, ce qui pèse lourd pour le VPS actuel.
 
 ## Journal des décisions
 
@@ -87,3 +105,5 @@ Hypothèse de départ : un fondateur seul ou presque, financé par l'activité d
 | 2026-12-01 | Critères de réussite à 3, 6 et 12 mois, indicateur principal et critère de pivot. |
 | 2026-12-01 | Un modèle de données commun à tous les pays, alimenté par un mappage par pays ([ADR-0001](adr/0001-modele-commun-multi-pays.md)). |
 | 2026-12-01 | Un modèle commun indépendant des cas d'usage ; le site est le rôle que chaque cas d'usage donne à un objet ([ADR-0002](adr/0002-modele-independant-des-cas-d-usage.md)). |
+| 2026-12-01 | Le développement foncier est construit dès maintenant, en parallèle du solaire. |
+| 2026-12-01 | La parcelle est le pivot des jointures ; les sites naissent des liens entre parcelles ([ADR-0003](adr/0003-parcelle-pivot-et-liens.md)). |
