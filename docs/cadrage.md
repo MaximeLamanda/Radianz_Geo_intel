@@ -111,5 +111,5 @@ Pas d'objectifs chiffrés : la priorité est de construire l'outil (décision du
 | 2026-12-02 | Détection : on utilise le modèle YOLO dont Radianz est propriétaire, appliqué à la BD ORTHO. Elle vient dans un second temps : on construit d'abord le mappage sur les sources de base, puis on l'enrichit avec la détection. |
 | 2026-12-02 | Pas d'objectifs chiffrés : la priorité est de construire l'outil. |
 | 2026-12-02 | Bases ajoutées à la première version du mappage : permis et aménagements, prix médian au m², BODACC (fonds de commerce, procédures collectives), DPE, sites pollués et installations classées, distance à l'autoroute. |
-| 2026-12-02 | Dirigeants des sociétés propriétaires affichés, à partir du SIREN (fichier des personnes morales, puis registre national des entreprises). Conditions à fixer après vérification juridique. |
+| 2026-12-02 | Dirigeants des sociétés propriétaires affichés pour information, avec une interdiction de prospection dans les conditions d'utilisation ; contacts commerciaux via des fournisseurs externes routés par Treg ([ADR-0005](adr/0005-dirigeants-et-contacts.md)). |
 | 2026-12-02 | Serveur MCP : cinq outils communs aux cas d'usage (voir [mcp.md](mcp.md)). |

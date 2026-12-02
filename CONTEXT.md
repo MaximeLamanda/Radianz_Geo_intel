@@ -95,6 +95,13 @@ Organisation qui détient un droit sur une parcelle ou un bâtiment : pleine pro
 **Portefeuille** :
 Ensemble des parcelles d'une même organisation, contiguës ou non.
 
+**Dirigeant** :
+Personne qui dirige une organisation (président, gérant…), connue par le registre national des entreprises. Affiché pour information, jamais pour prospecter.
+
+**Contact** :
+Coordonnée professionnelle d'une personne dans une organisation, obtenue à la demande auprès d'un fournisseur externe.
+_À éviter_ : lead
+
 **Occupant** :
 Établissement qui exerce son activité dans un bâtiment ou sur un parking, souvent comme locataire.
 
