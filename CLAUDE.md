@@ -5,5 +5,5 @@ Couche de données géographiques publiques, interrogeable en masse par des agen
 - Communiquer en français.
 - Vocabulaire : utiliser celui de `CONTEXT.md`.
 - Cadrage et décisions : `docs/cadrage.md`, `docs/adr/`.
-- Données : `docs/donnees/modele.md` (modèle commun) et `docs/donnees/mappage-france.html` (mappage, à garder vérifiable visuellement).
+- Données : `docs/donnees/modele.md` (modèle commun), `docs/donnees/mappage-france.html` (mappage, à garder vérifiable visuellement) et `docs/donnees/schemas.html` (schémas, style radianz.tech, skill diagram-design).
 - Stack technique pas encore définie.
