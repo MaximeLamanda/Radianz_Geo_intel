@@ -10,6 +10,7 @@ Six recherches menées par des agents IA le 1er décembre 2026, en lecture seule
 | [multi-pays.md](multi-pays.md) | Sources européennes, licence ODbL, INSPIRE, règlement sur les données de forte valeur | 25 |
 | [pays-nord.md](pays-nord.md) | Allemagne, Pays-Bas, Belgique, Royaume-Uni | 37 |
 | [pays-sud.md](pays-sud.md) | Espagne, Italie, Portugal | 39 |
+| [bases-complementaires.md](bases-complementaires.md) | Permis, dirigeants, BODACC, DPE, prix au m², sols, sites pollués, friches (2 décembre 2026) | — |
 
 ## À lire avec prudence
 

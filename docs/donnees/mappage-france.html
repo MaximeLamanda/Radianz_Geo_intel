@@ -132,7 +132,22 @@ code{font-family:var(--mono);font-size:.8rem;background:var(--code);padding:1px 
 
     <tr class="ent"><td colspan="6">Transaction et permis <small>· foncier</small></td></tr>
     <tr><td class="attr">last_sale</td><td>DGFiP DVF</td><td>date, valeur foncière (pas de ré-identification)</td><td>IDU</td><td>Licence Ouverte 2.0 + CGU</td><td><span class="st ok">ouvert</span> 5 ans</td></tr>
-    <tr><td class="attr">recent_permit</td><td>SDES Sitadel</td><td>type, date, SIREN du demandeur</td><td>à vérifier</td><td>Licence Ouverte</td><td><span class="st part">partiel</span> jointure à vérifier</td></tr>
+    <tr><td class="attr">sector_median_price</td><td>Statistiques DVF (Etalab)</td><td>prix médian au m² par commune et par section cadastrale, juillet 2021 à juin 2026</td><td>code commune, section</td><td>Licence Ouverte</td><td><span class="st ok">ouvert</span> calcul maison pour le foncier économique</td></tr>
+    <tr><td class="attr">permits</td><td>SDES Sitadel (PC, DP, PA, PD)</td><td><code>SEC_CADASTRE1..25</code>, <code>NUM_CADASTRE1..25</code>, nature, état, <code>SIREN_DEM</code>, depuis 2013</td><td>IDU reconstruit, à valider contre le cadastre</td><td>Licence Ouverte</td><td><span class="st part">partiel</span> section 96,5 %, SIREN 61 % (Haute-Garonne) ; PV sans surface de plancher absent</td></tr>
+    <tr><td class="attr">development_zone</td><td>Géoportail de l'urbanisme (informations, ZAC)</td><td>périmètres de ZAC (<code>TYPEINF</code> 02)</td><td>intersection</td><td>Licence Ouverte (à vérifier)</td><td><span class="st part">partiel</span></td></tr>
+
+    <tr class="ent"><td colspan="6">Vie de la société propriétaire <small>· via le SIREN</small></td></tr>
+    <tr><td class="attr">legal_events</td><td>BODACC (DILA)</td><td>procédures collectives, ventes de fonds de commerce, depuis 2008</td><td>SIREN (champ <code>registre</code>)</td><td>Licence Ouverte</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr><td class="attr">officers</td><td>RNE (INPI), API Recherche d'entreprises</td><td>nom, prénoms, qualité ; pas d'adresse personnelle</td><td>SIREN</td><td>licence INPI : <strong>pas de prospection</strong> avec les données personnelles</td><td><span class="st no">bloqué</span> à trancher</td></tr>
+
+    <tr class="ent"><td colspan="6">Bâtiment, compléments</td></tr>
+    <tr><td class="attr">energy_performance</td><td>DPE (ADEME), logements et tertiaire</td><td>étiquette, consommation, présence de PV</td><td><code>id_rnb</code> (≈ 51 % logements, 43 % tertiaire)</td><td>Licence Ouverte 2.0</td><td><span class="st part">partiel</span></td></tr>
+
+    <tr class="ent"><td colspan="6">Pollution et sols</td></tr>
+    <tr><td class="attr">polluted_site</td><td>Géorisques : CASIAS, SIS, ex-BASOL</td><td>polygones des sites</td><td>intersection</td><td>Licence Ouverte 2.0</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr><td class="attr">classified_facility</td><td>Géorisques : ICPE</td><td>points, régime, état</td><td>SIRET, intersection</td><td>Licence Ouverte 2.0</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr><td class="attr">brownfield</td><td>Cartofriches (Cerema)</td><td>friches, parcelles listées dans <code>unite_fonciere_refcad</code></td><td>IDU (format à vérifier)</td><td>Licence Ouverte 2.0</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr><td class="attr">clay_hazard</td><td>Géorisques, carte argiles 2026</td><td>exposition au retrait-gonflement des argiles</td><td>intersection</td><td>Licence Ouverte 2.0</td><td><span class="st ok">ouvert</span> seul indicateur de sol à la parcelle</td></tr>
 
     <tr class="ent"><td colspan="6">Réseau électrique <small>· solaire</small></td></tr>
     <tr><td class="attr">nearest_substation</td><td>Enedis, postes HTA/BT</td><td>position du poste, distance</td><td>géométrie</td><td>Licence Ouverte 2.0</td><td><span class="st ok">ouvert</span> sans capacité</td></tr>
