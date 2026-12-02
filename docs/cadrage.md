@@ -62,9 +62,9 @@ Les seuils sont des exemples. Zone pilote : la métropole de Toulouse.
 
 ## Critères de réussite
 
-Hypothèse de départ : un fondateur seul ou presque, financé par l'activité d'agence.
+Moyens : un projet annexe, sans financement dédié, mené à côté de l'activité d'agence.
 
-Ces critères portent sur le solaire. Ceux du développement foncier seront fixés avec sa requête de référence.
+Ces critères portent sur le solaire. Le développement foncier n'a pas encore de critères de réussite (choix du 2 décembre 2026).
 
 **1er mars 2027 : « ça marche pour de vrai »**
 - La requête de référence fonctionne via le MCP sur une région pilote : réponse en moins de 30 secondes, liste exportable.
@@ -99,7 +99,7 @@ Ces critères portent sur le solaire. Ceux du développement foncier seront fix�
 ## Risques et questions ouvertes
 
 1. **Cible non validée par des clients** : aucun prospect réel n'a encore été cité.
-2. **Financement non tranché** : entreprise financée par ses clients, ou startup qui lève des fonds ? Les seuils ci-dessus supposent la première option.
+2. **Projet annexe sans financement** : les seuils ci-dessus ont été fixés pour un fondateur à peu près à plein temps. En projet annexe, avec deux cas d'usage en parallèle, ils risquent d'être hors d'atteinte.
 3. **Capacité d'accueil inutilisable en l'état** : Caparéseau n'autorise que la consultation, et toute réutilisation systématique exige l'accord écrit de RTE. De plus, RTE ne publie plus les coordonnées de ses postes depuis 2025.
 4. **Le critère « poste source » ne vaut que pour les grands projets** : jusqu'à 250 kVA, une toiture se raccorde au poste HTA/BT de quartier, dont la capacité n'est publiée nulle part.
 5. **Licence ODbL** : OpenStreetMap et la plupart des socles européens (bâtiments d'Overture, modèle du JRC, EUBUCCO) imposent de publier sous la même licence toute base qui les mélange à d'autres données.
@@ -122,5 +122,6 @@ Ces critères portent sur le solaire. Ceux du développement foncier seront fix�
 | 2026-12-02 | Premier client du foncier : le foncier économique détenu par des sociétés. |
 | 2026-12-02 | Zone pilote : l'Occitanie pour le solaire, la métropole de Toulouse pour le foncier. Tout ce qui est construit pour la zone pilote doit pouvoir s'étendre à toute la France sans changement de structure, et la structure doit accueillir d'autres pays dont les sources et les intitulés diffèrent. |
 | 2026-12-02 | Postes électriques : on s'appuie sur les données Enedis (postes HTA/BT). |
+| 2026-12-02 | Pas de financement : Radianz Geo Intel est un projet annexe. Pas encore de critères de réussite pour le foncier. |
 | 2026-12-02 | Pas de demande à RTE : Caparéseau est exclu. Le critère réseau repose sur la distance au poste HTA/BT d'Enedis et le poste source de la commune (registre national). |
 | 2026-12-02 | Détection : on utilise le modèle YOLO dont Radianz est propriétaire, appliqué à la BD ORTHO. |
