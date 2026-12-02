@@ -73,6 +73,7 @@ Colonne « Cas d'usage » : **S** solaire, **F** développement foncier.
 | **Capacité réseau** | Capacité d'accueil publiée pour un poste ou pour une zone | valeur (MW) **ou** classe (disponible, saturé…), géométrie ponctuelle **ou** zonale, `indicative` | — | S |
 | **Installation de production** | Installation photovoltaïque existante, connue par un registre | `capacity` (kWc), `commissioning_date`, niveau d'agrégation | registre national | S |
 | **Détection** | Objet repéré par vision par ordinateur sur une image aérienne | `detected_object` (`pv_panels`, `canopy`, `parking`), `confidence`, version du modèle, date de l'image | `RZ:DET:<uuid>` | S |
+| **Point d'intérêt** | Lieu d'activité tel qu'il apparaît publiquement (commerce, entrepôt, enseigne), issu d'Overture | nom, catégorie, marque, site web (URL), confiance | identifiant Overture (instable, référence seulement) | S, F |
 | **Ensoleillement** | Ressource solaire d'un point ou d'une maille | `irradiation` (kWh/m²/an), `specific_yield` (kWh/kWc/an) | — | S |
 
 Le modèle ne contient ni `installable_capacity` ni « constructibilité » : ce sont des critères, calculés par un cas d'usage.
@@ -149,6 +150,8 @@ Un critère utile à plusieurs cas d'usage est calculé une seule fois. Exemples
 | Transaction ou Autorisation d'urbanisme → Parcelles | identifiant partagé (FR : IDU) | — |
 | Parcelle → Parcelles qui la remplacent (filiation) | comparaison géométrique entre millésimes | part de recouvrement |
 | Objet → Poste électrique | rattachement de la commune à ses postes (FR : registre national des installations) ou distance | méthode, distance |
+| Point d'intérêt → Parcelle | intersection géométrique | — |
+| Point d'intérêt → Organisation | site web (URL) commun | confiance du rapprochement |
 | Objet → Détection | intersection géométrique | confiance de la détection |
 
 ## L'enveloppe d'un fait

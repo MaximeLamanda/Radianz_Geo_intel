@@ -102,6 +102,10 @@ Personne qui dirige une organisation (président, gérant…), connue par le reg
 Coordonnée professionnelle d'une personne dans une organisation, obtenue à la demande auprès d'un fournisseur externe.
 _À éviter_ : lead
 
+**Point d'intérêt** :
+Lieu d'activité tel qu'il apparaît publiquement (commerce, entrepôt, enseigne). Il se rattache à une parcelle par sa position et à une organisation par son site web.
+_À éviter_ : POI
+
 **Occupant** :
 Établissement qui exerce son activité dans un bâtiment ou sur un parking, souvent comme locataire.
 
