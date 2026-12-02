@@ -22,7 +22,7 @@ Deux cas d'usage sont construits en parallèle sur le même modèle de données 
 
 > « Toutes les toitures de plus de 1 000 m² et les parkings de plus de 1 500 m² sans panneaux, à moins de 5 km d'un poste source qui a de la capacité d'accueil, dont le propriétaire est une société, en Occitanie. Classées par puissance installable. »
 
-Les seuils et la région sont des exemples ; la région pilote reste à choisir. **Le critère réseau est à reformuler** : voir les risques 3 et 4.
+Les seuils sont des exemples. Zone pilote : l'Occitanie. **Le critère réseau est à reformuler** : voir les risques 3 et 4.
 
 **Pourquoi ce marché**
 
@@ -47,7 +47,7 @@ Les seuils et la région sont des exemples ; la région pilote reste à choisir.
 
 > « Toutes les unités foncières de plus de 5 000 m² appartenant à une société, en zone U ou AU du PLU, bâties à moins de 30 %, hors zone inondable, sans vente ni permis depuis 5 ans, dans la métropole de Toulouse. Classées par surface non bâtie. »
 
-Les seuils et la zone sont des exemples ; la zone pilote reste à choisir.
+Les seuils sont des exemples. Zone pilote : la métropole de Toulouse.
 
 **Pourquoi ce client** :
 1. Le propriétaire est une société : il est identifiable sans données personnelles.
@@ -120,3 +120,5 @@ Ces critères portent sur le solaire. Ceux du développement foncier seront fix�
 | 2026-12-01 | Le développement foncier est construit dès maintenant, en parallèle du solaire. |
 | 2026-12-01 | La parcelle est le pivot des jointures ; les sites naissent des liens entre parcelles ([ADR-0003](adr/0003-parcelle-pivot-et-liens.md)). |
 | 2026-12-02 | Premier client du foncier : le foncier économique détenu par des sociétés. |
+| 2026-12-02 | Zone pilote : l'Occitanie pour le solaire, la métropole de Toulouse pour le foncier. Tout ce qui est construit pour la zone pilote doit pouvoir s'étendre à toute la France sans changement de structure, et la structure doit accueillir d'autres pays dont les sources et les intitulés diffèrent. |
+| 2026-12-02 | Postes électriques : on s'appuie sur les données Enedis (postes HTA/BT). |
