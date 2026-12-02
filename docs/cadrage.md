@@ -84,6 +84,7 @@ Pas d'objectifs chiffrés : la priorité est de construire l'outil (décision du
 5. **Licence ODbL** : OpenStreetMap et la plupart des socles européens (bâtiments d'Overture, modèle du JRC, EUBUCCO) imposent de publier sous la même licence toute base qui les mélange à d'autres données.
 6. **Propriétaire identifiable pour la moitié des grands bâtiments au mieux** : 49,9 % des bâtiments de plus de 1 000 m² en Occitanie ont un propriétaire personne morale connu, personnes publiques comprises. Seuls la France et le Royaume-Uni publient ce lien en open data.
 7. **Marché des toitures de 100 à 500 kWc passé à l'appel d'offres** depuis septembre 2025 : à la 2e période, 288 MWc ont été retenus sur 963 MWc déposés.
+11. **Promesse publique à revoir** : le site radianz.tech affirme « Radianz n'expose pas de données nominatives sur des personnes physiques ». Afficher les dirigeants la contredit.
 8. **Changement de nomenclature** : la NAF 2025 remplace la NAF rév. 2 dans Sirene en janvier 2027.
 9. **Deux cas d'usage en parallèle** : construire le solaire et le foncier en même temps risque de disperser l'effort. Le socle commun (parcelles, propriétaires, bâtiments) limite ce risque, car il n'est construit qu'une fois.
 10. **Index foncier à dimensionner** : il compterait des dizaines de millions de parcelles, ce qui pèse lourd pour le VPS actuel.
@@ -109,4 +110,6 @@ Pas d'objectifs chiffrés : la priorité est de construire l'outil (décision du
 | 2026-12-02 | Le mappage doit pouvoir être vérifié visuellement (page HTML), quel que soit le format utilisé par le code. |
 | 2026-12-02 | Détection : on utilise le modèle YOLO dont Radianz est propriétaire, appliqué à la BD ORTHO. Elle vient dans un second temps : on construit d'abord le mappage sur les sources de base, puis on l'enrichit avec la détection. |
 | 2026-12-02 | Pas d'objectifs chiffrés : la priorité est de construire l'outil. |
+| 2026-12-02 | Bases ajoutées à la première version du mappage : permis et aménagements, prix médian au m², BODACC (fonds de commerce, procédures collectives), DPE, sites pollués et installations classées, distance à l'autoroute. |
+| 2026-12-02 | Dirigeants des sociétés propriétaires affichés, à partir du SIREN (fichier des personnes morales, puis registre national des entreprises). Conditions à fixer après vérification juridique. |
 | 2026-12-02 | Serveur MCP : cinq outils communs aux cas d'usage (voir [mcp.md](mcp.md)). |
