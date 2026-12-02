@@ -102,8 +102,11 @@ Personne qui dirige une organisation (président, gérant…), connue par le reg
 Coordonnée professionnelle d'une personne dans une organisation, obtenue à la demande auprès d'un fournisseur externe.
 _À éviter_ : lead
 
+**Profil d'entreprise** :
+Fiche d'une organisation achetée à un fournisseur payant : site web, chiffre d'affaires, effectif, secteur. Elle se rattache à l'organisation du registre national par son numéro national (SIREN en France).
+
 **Point d'intérêt** :
-Lieu d'activité tel qu'il apparaît publiquement (commerce, entrepôt, enseigne). Il se rattache à une parcelle par sa position et à une organisation par son site web.
+Lieu d'activité tel qu'il apparaît publiquement (commerce, entrepôt, enseigne). Il se rattache à une parcelle par sa position et à un profil d'entreprise par son site web.
 _À éviter_ : POI
 
 **Occupant** :
