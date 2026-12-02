@@ -152,4 +152,41 @@ code{font-family:var(--mono);font-size:.8rem;background:var(--code);padding:1px 
   <p class="note">Les noms de la première colonne sont ceux du modèle commun : ils restent les mêmes dans tous les pays. Les autres colonnes changent d'un pays à l'autre. En Espagne, par exemple, la ligne <code>owner</code> deviendrait « indisponible » et <code>nearest_substation</code> viendrait des fichiers des distributeurs.</p>
 </section>
 
+<section>
+  <span class="eyebrow">Brainstorm · bases pas encore intégrées</span>
+  <h2>Ce qu'on pourrait ajouter, en s'inspirant de Kel Foncier</h2>
+  <p>Pistes à discuter. Les points marqués « à vérifier » n'ont pas été confirmés sur la source. Le lien à la parcelle dit comment la base s'accroche au pivot : par l'IDU (direct), par le SIREN (via le propriétaire) ou par intersection géométrique.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Base</th><th>Ce qu'elle apporte</th><th>Lien à la parcelle</th><th>Cas d'usage</th><th>Ouverture</th></tr></thead>
+    <tbody>
+    <tr class="ent"><td colspan="5">Vie de la parcelle</td></tr>
+    <tr><td>Autorisations d'urbanisme (Sitadel, SDES)</td><td>permis de construire, d'aménager, de démolir, déclarations préalables : nature, surface créée, état (autorisé, commencé, achevé), demandeur s'il est une société</td><td>références cadastrales du terrain (à vérifier), sinon adresse ; SIREN du demandeur</td><td>foncier, solaire</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr><td>Ventes (DVF, déjà prévu)</td><td>historique des ventes sur 5 ans, prix au m² du secteur</td><td>IDU direct</td><td>foncier</td><td><span class="st ok">ouvert</span> CGU</td></tr>
+    <tr><td>Prescriptions du PLU (Géoportail de l'urbanisme)</td><td>emplacements réservés, espaces boisés classés, OAP, périmètres de ZAC et de préemption quand ils sont saisis</td><td>intersection</td><td>foncier</td><td><span class="st part">partiel</span></td></tr>
+    <tr class="ent"><td colspan="5">Santé du propriétaire</td></tr>
+    <tr><td>BODACC</td><td>procédures collectives (redressement, liquidation), ventes de fonds : un terrain qui va se libérer</td><td>SIREN du propriétaire</td><td>foncier</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr><td>Sirene, historique</td><td>établissements fermés sur le site, date de création, effectif : un site qui se vide</td><td>SIREN, SIRET</td><td>foncier, solaire</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr class="ent"><td colspan="5">Passé industriel et pollution</td></tr>
+    <tr><td>Sites pollués (CASIAS, ex-BASIAS ; SIS ; BASOL) sur Géorisques</td><td>anciens sites industriels, secteurs d'information sur les sols : coût de dépollution, mais aussi gisement de friches</td><td>intersection ou adresse</td><td>foncier</td><td><span class="st ok">ouvert</span> à vérifier</td></tr>
+    <tr><td>Installations classées (ICPE)</td><td>activité industrielle réglementée, régime, état (en activité, cessée)</td><td>SIRET, intersection</td><td>foncier, solaire</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr><td>Cartofriches (Cerema)</td><td>inventaire des friches</td><td>intersection, parfois IDU (à vérifier)</td><td>foncier</td><td><span class="st part">à vérifier</span></td></tr>
+    <tr><td>Inventaires des zones d'activités économiques</td><td>taux de vacance des ZAE, imposés aux intercommunalités par la loi Climat et résilience</td><td>IDU ou intersection</td><td>foncier</td><td><span class="st part">à vérifier</span> publication inégale</td></tr>
+    <tr class="ent"><td colspan="5">Contraintes et qualité du site</td></tr>
+    <tr><td>Autres risques (Géorisques)</td><td>argiles, cavités, PPRT, radon, sismicité</td><td>intersection</td><td>foncier, solaire</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr><td>Nature (INPN)</td><td>Natura 2000, ZNIEFF, zones humides</td><td>intersection</td><td>foncier, solaire</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr><td>Bruit des aéroports (PEB)</td><td>zones où construire des logements est limité</td><td>intersection</td><td>foncier</td><td><span class="st part">à vérifier</span></td></tr>
+    <tr><td>Occupation du sol (OCS GE)</td><td>surfaces artificialisées ou non : lecture ZAN de la parcelle</td><td>intersection</td><td>foncier</td><td><span class="st part">partiel</span> couverture en cours</td></tr>
+    <tr class="ent"><td colspan="5">Desserte</td></tr>
+    <tr><td>Routes, échangeurs, gares (BD TOPO, OSM)</td><td>distance à l'autoroute, à la gare : critère clé en logistique</td><td>calcul de distance</td><td>foncier</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr><td>Fibre (ARCEP, Ma connexion internet)</td><td>locaux raccordables à la fibre</td><td>adresse</td><td>foncier</td><td><span class="st ok">ouvert</span> à vérifier</td></tr>
+    <tr class="ent"><td colspan="5">Ce que Kel Foncier a et qu'on ne peut pas reprendre</td></tr>
+    <tr><td>Propriétaires particuliers, occupants nominatifs, syndics</td><td>coordonnées des personnes</td><td>—</td><td>—</td><td><span class="st no">exclu</span> données personnelles</td></tr>
+    <tr><td>Fichiers fonciers, DV3F, LOVAC</td><td>propriété détaillée, locaux vacants</td><td>IDU</td><td>—</td><td><span class="st no">exclu</span> réservés aux acteurs publics</td></tr>
+    <tr><td>Faisabilité calculée par d'anciens instructeurs</td><td>constructibilité règle par règle</td><td>—</td><td>—</td><td><span class="st calc">remplacé</span> lien vers le règlement, lu par l'agent</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
 </div>
