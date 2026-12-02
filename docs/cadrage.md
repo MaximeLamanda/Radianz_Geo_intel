@@ -122,3 +122,5 @@ Ces critères portent sur le solaire. Ceux du développement foncier seront fix�
 | 2026-12-02 | Premier client du foncier : le foncier économique détenu par des sociétés. |
 | 2026-12-02 | Zone pilote : l'Occitanie pour le solaire, la métropole de Toulouse pour le foncier. Tout ce qui est construit pour la zone pilote doit pouvoir s'étendre à toute la France sans changement de structure, et la structure doit accueillir d'autres pays dont les sources et les intitulés diffèrent. |
 | 2026-12-02 | Postes électriques : on s'appuie sur les données Enedis (postes HTA/BT). |
+| 2026-12-02 | Pas de demande à RTE : Caparéseau est exclu. Le critère réseau repose sur la distance au poste HTA/BT d'Enedis et le poste source de la commune (registre national). |
+| 2026-12-02 | Détection : on utilise le modèle YOLO dont Radianz est propriétaire, appliqué à la BD ORTHO. |
