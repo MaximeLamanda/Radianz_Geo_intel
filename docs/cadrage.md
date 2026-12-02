@@ -112,4 +112,4 @@ Pas d'objectifs chiffrés : la priorité est de construire l'outil (décision du
 | 2026-12-02 | Pas d'objectifs chiffrés : la priorité est de construire l'outil. |
 | 2026-12-02 | Bases ajoutées à la première version du mappage : permis et aménagements, prix médian au m², BODACC (fonds de commerce, procédures collectives), DPE, sites pollués et installations classées, distance à l'autoroute. |
 | 2026-12-02 | Dirigeants des sociétés propriétaires affichés pour information, avec une interdiction de prospection dans les conditions d'utilisation ; contacts commerciaux via des fournisseurs externes routés par Treg ([ADR-0005](adr/0005-dirigeants-et-contacts.md)). |
-| 2026-12-02 | Serveur MCP : cinq outils communs aux cas d'usage (voir [mcp.md](mcp.md)). |
+| 2026-12-02 | Serveur MCP : six outils communs aux cas d'usage, dont « contacts » ajouté le 2 décembre (voir [mcp.md](mcp.md)). |
