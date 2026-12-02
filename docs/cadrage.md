@@ -124,4 +124,8 @@ Ces critères portent sur le solaire. Le développement foncier n'a pas encore d
 | 2026-12-02 | Postes électriques : on s'appuie sur les données Enedis (postes HTA/BT). |
 | 2026-12-02 | Pas de financement : Radianz Geo Intel est un projet annexe. Pas encore de critères de réussite pour le foncier. |
 | 2026-12-02 | Pas de demande à RTE : Caparéseau est exclu. Le critère réseau repose sur la distance au poste HTA/BT d'Enedis et le poste source de la commune (registre national). |
+| 2026-12-02 | Parkings : contours issus d'OpenStreetMap seul, couche publiée sous ODbL, attributs Radianz rattachés par référence ([ADR-0004](adr/0004-parkings-openstreetmap-couche-separee.md)). |
+| 2026-12-02 | Propriétaire et occupant sont affichés tous les deux ; l'occupant s'appuie sur Sirene et sur les lieux d'Overture. |
+| 2026-12-02 | Règlements des PLU : pas d'extraction des règles. Radianz donne à l'agent le lien vers le règlement de la zone, que l'agent lit lui-même. |
+| 2026-12-02 | Le mappage doit pouvoir être vérifié visuellement (page HTML), quel que soit le format utilisé par le code. |
 | 2026-12-02 | Détection : on utilise le modèle YOLO dont Radianz est propriétaire, appliqué à la BD ORTHO. |

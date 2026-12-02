@@ -199,7 +199,7 @@ Italie et Portugal : à préciser.
 
 Les géométries GISCO (NUTS, LAU) sont interdites d'usage commercial : on ne garde que leurs codes.
 
-## Licences (à trancher)
+## Licences (décidé pour les parkings : [ADR-0004](../adr/0004-parkings-openstreetmap-couche-separee.md))
 
 Proposition issue de l'analyse de l'ODbL et des lignes directrices de l'OSMF (détail dans [recherche/multi-pays.md](recherche/multi-pays.md), section 2) :
 
