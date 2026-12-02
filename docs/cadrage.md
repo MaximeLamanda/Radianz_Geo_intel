@@ -62,28 +62,7 @@ Les seuils sont des exemples. Zone pilote : la métropole de Toulouse.
 
 ## Critères de réussite
 
-Moyens : un projet annexe, sans financement dédié, mené à côté de l'activité d'agence.
-
-Ces critères portent sur le solaire. Le développement foncier n'a pas encore de critères de réussite (choix du 2 décembre 2026).
-
-**1er mars 2027 : « ça marche pour de vrai »**
-- La requête de référence fonctionne via le MCP sur une région pilote : réponse en moins de 30 secondes, liste exportable.
-- La détection des panneaux existants est juste sur au moins 9 sites sur 10, vérifiée à la main sur 500 sites.
-- 5 clients pilotes l'utilisent sur leurs vrais dossiers, et au moins 1 paie.
-
-**1er juin 2027 : « ça se vend »**
-- Toute la France métropolitaine est couverte.
-- 10 clients paient, soit environ 4 000 € par mois à environ 400 € par mois et par équipe (prix à fixer).
-- 4 des 5 clients pilotes l'utilisent encore chaque semaine.
-
-**1er décembre 2027 : « ça passe la frontière »**
-- Un deuxième pays est ouvert, avec la même requête de référence.
-- 30 clients paient, environ 12 000 € par mois.
-- 3 clients citent un projet signé sur un site trouvé avec Radianz.
-
-**Indicateur principal** : le nombre de sites qualifiés que les clients exportent chaque semaine. Il mesure la valeur livrée, pas seulement l'usage.
-
-**Critère de pivot** : moins de 3 clients payants au 1er juin 2027. On teste alors une cible voisine qui utilise les mêmes données (stockage par batteries, bornes de recharge, data centers) avant d'ouvrir un deuxième pays.
+Pas d'objectifs chiffrés : la priorité est de construire l'outil (décision du 2 décembre 2026). Les seuils fixés le 1er décembre sont abandonnés.
 
 ## Moyens
 
@@ -99,14 +78,14 @@ Ces critères portent sur le solaire. Le développement foncier n'a pas encore d
 ## Risques et questions ouvertes
 
 1. **Cible non validée par des clients** : aucun prospect réel n'a encore été cité.
-2. **Projet annexe sans financement** : les seuils ci-dessus ont été fixés pour un fondateur à peu près à plein temps. En projet annexe, avec deux cas d'usage en parallèle, ils risquent d'être hors d'atteinte.
+2. **Projet annexe sans financement** : le temps disponible limite le rythme, surtout avec deux cas d'usage en parallèle.
 3. **Capacité d'accueil inutilisable en l'état** : Caparéseau n'autorise que la consultation, et toute réutilisation systématique exige l'accord écrit de RTE. De plus, RTE ne publie plus les coordonnées de ses postes depuis 2025.
 4. **Le critère « poste source » ne vaut que pour les grands projets** : jusqu'à 250 kVA, une toiture se raccorde au poste HTA/BT de quartier, dont la capacité n'est publiée nulle part.
 5. **Licence ODbL** : OpenStreetMap et la plupart des socles européens (bâtiments d'Overture, modèle du JRC, EUBUCCO) imposent de publier sous la même licence toute base qui les mélange à d'autres données.
 6. **Propriétaire identifiable pour la moitié des grands bâtiments au mieux** : 49,9 % des bâtiments de plus de 1 000 m² en Occitanie ont un propriétaire personne morale connu, personnes publiques comprises. Seuls la France et le Royaume-Uni publient ce lien en open data.
 7. **Marché des toitures de 100 à 500 kWc passé à l'appel d'offres** depuis septembre 2025 : à la 2e période, 288 MWc ont été retenus sur 963 MWc déposés.
 8. **Changement de nomenclature** : la NAF 2025 remplace la NAF rév. 2 dans Sirene en janvier 2027.
-9. **Deux cas d'usage avant le premier jalon** : construire le solaire et le foncier en parallèle d'ici le 1er mars 2027, en étant seul ou presque, risque de disperser l'effort. Le socle commun (parcelles, propriétaires, bâtiments) limite ce risque, car il n'est construit qu'une fois.
+9. **Deux cas d'usage en parallèle** : construire le solaire et le foncier en même temps risque de disperser l'effort. Le socle commun (parcelles, propriétaires, bâtiments) limite ce risque, car il n'est construit qu'une fois.
 10. **Index foncier à dimensionner** : il compterait des dizaines de millions de parcelles, ce qui pèse lourd pour le VPS actuel.
 
 ## Journal des décisions
@@ -128,4 +107,6 @@ Ces critères portent sur le solaire. Le développement foncier n'a pas encore d
 | 2026-12-02 | Propriétaire et occupant sont affichés tous les deux ; l'occupant s'appuie sur Sirene et sur les lieux d'Overture. |
 | 2026-12-02 | Règlements des PLU : pas d'extraction des règles. Radianz donne à l'agent le lien vers le règlement de la zone, que l'agent lit lui-même. |
 | 2026-12-02 | Le mappage doit pouvoir être vérifié visuellement (page HTML), quel que soit le format utilisé par le code. |
-| 2026-12-02 | Détection : on utilise le modèle YOLO dont Radianz est propriétaire, appliqué à la BD ORTHO. |
+| 2026-12-02 | Détection : on utilise le modèle YOLO dont Radianz est propriétaire, appliqué à la BD ORTHO. Elle vient dans un second temps : on construit d'abord le mappage sur les sources de base, puis on l'enrichit avec la détection. |
+| 2026-12-02 | Pas d'objectifs chiffrés : la priorité est de construire l'outil. |
+| 2026-12-02 | Serveur MCP : cinq outils communs aux cas d'usage (voir [mcp.md](mcp.md)). |
