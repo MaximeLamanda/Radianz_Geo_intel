@@ -7,7 +7,7 @@ Couche de données géographiques publiques, jointes et interrogeables en masse 
 ### Acteurs
 
 **Client** :
-Entreprise qui paie Radianz : installateur ou développeur photovoltaïque, acteur du développement foncier…
+Entreprise qui paie Radianz : installateur ou développeur photovoltaïque, promoteur, aménageur ou foncière.
 _À éviter_ : utilisateur (c'est la personne, pas l'entreprise)
 
 **Prospecteur** :
@@ -24,19 +24,16 @@ _À éviter_ : bot, assistant
 Métier que Radianz sert avec les données du modèle commun : solaire en toiture et parking, développement foncier…
 
 **Site** :
-Ce qu'une recherche renvoie et classe pour un cas d'usage. C'est un assemblage de parcelles et d'objets : une toiture ou un parking avec ses parcelles en solaire, une unité foncière en développement foncier. Ce n'est pas une entité du modèle commun.
+Ce qu'une recherche renvoie et classe pour un cas d'usage. C'est un assemblage de parcelles et d'objets : une toiture ou un parking avec ses parcelles en solaire, une unité foncière en développement foncier.
 
 **Assemblage** :
 La règle par laquelle un cas d'usage regroupe des parcelles et des objets en un site, à partir de leurs liens.
 
 **Critère** :
-Indicateur qu'un cas d'usage calcule à partir des faits du modèle commun : puissance installable, surface libre, distance au poste électrique…
+Indicateur qu'un cas d'usage calcule à partir des faits : puissance installable, surface libre, distance au poste électrique…
 
 **Tri de masse** :
 Filtrer tous les sites d'un territoire sur des critères, puis classer ceux qui restent.
-
-**Index de recherche** :
-Table pré-calculée propre à un cas d'usage, une ligne par site, sur laquelle tourne le tri de masse.
 
 ### Parcelles et objets du territoire
 
@@ -66,6 +63,14 @@ Panneaux déjà posés, connus par un registre ou repérés par une détection.
 
 **Détection** :
 Objet repéré par vision par ordinateur sur une image aérienne (panneaux, ombrière, parking), avec un niveau de confiance.
+
+### Foncier
+
+**Foncier économique** :
+Terrains et bâtiments voués aux activités économiques : zones d'activités, sites industriels, entrepôts, commerces et leurs parkings.
+
+**Friche** :
+Terrain ou bâtiment d'activité abandonné ou sous-utilisé, qu'un projet peut réutiliser.
 
 ### Critères du solaire
 
@@ -125,14 +130,11 @@ Pour un pays, la correspondance entre chaque attribut du modèle commun et la so
 **Couverture** :
 Part des objets ou du territoire pour laquelle un attribut est connu dans un pays.
 
-**Couche OSM** :
-Les données issues d'OpenStreetMap, gardées à part du reste à cause de leur licence (ODbL).
-
 ## Relations
 
 - Un **Client** emploie un ou plusieurs **Prospecteurs**.
 - Un **Agent IA** interroge Radianz pour le compte d'un **Prospecteur**.
-- Un **Cas d'usage** déclare sa règle d'**Assemblage**, calcule les **Critères** de ses **Sites** et les range dans son **Index de recherche**.
+- Un **Cas d'usage** déclare sa règle d'**Assemblage** et calcule les **Critères** de ses **Sites**.
 - Un bâtiment ou un **Parking** repose sur une ou plusieurs **Parcelles** ; une **Toiture** appartient à un bâtiment.
 - Deux **Parcelles** sont liées quand elles partagent un bâtiment, un parking, un **Propriétaire** ou une limite.
 - Une **Unité foncière** regroupe des parcelles contiguës d'un même **Propriétaire** ; le **Portefeuille** d'une organisation regroupe toutes ses parcelles.
@@ -145,7 +147,7 @@ Les données issues d'OpenStreetMap, gardées à part du reste à cause de leur 
 > **Prospecteur :** « Trouve-moi les parkings de plus de 1 500 m² sans ombrières près de Toulouse, dont le propriétaire est une société. »
 > **Agent IA :** « J'en trouve 214. Pour 131, le propriétaire est une société identifiée ; pour les 83 autres, le propriétaire est inconnu, mais je connais l'occupant. Je classe les 131 par puissance installable ? »
 > **Prospecteur :** « Et pour l'un de ces propriétaires, montre-moi tout son portefeuille. »
-> **Agent IA :** « Cette société possède 42 parcelles en Occitanie, regroupées en 9 unités foncières. Trois portent de grandes toitures sans panneaux. »
+> **Agent IA :** « Cette société possède 42 parcelles en Occitanie, regroupées en 9 unités foncières. Trois portent de grandes toitures sans panneaux, et l'une est une friche de 2 hectares en zone U. »
 
 ## Ambiguïtés signalées
 

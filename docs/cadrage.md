@@ -41,7 +41,19 @@ Les seuils et la région sont des exemples ; la région pilote reste à choisir.
 - Kel Foncier est installé depuis dix ans, avec 30 cartographes et 7 anciens instructeurs de permis ;
 - les règles du PLU sont locales et difficiles à rendre comparables.
 
-**Premier client et requête de référence** : à définir.
+**Premier client** : le foncier économique. Ce sont les promoteurs, aménageurs et foncières qui cherchent des terrains déjà artificialisés appartenant à des sociétés : friches, zones d'activités vieillissantes, grands parkings, entrepôts sous-utilisés.
+
+**Requête de référence** :
+
+> « Toutes les unités foncières de plus de 5 000 m² appartenant à une société, en zone U ou AU du PLU, bâties à moins de 30 %, hors zone inondable, sans vente ni permis depuis 5 ans, dans la métropole de Toulouse. Classées par surface non bâtie. »
+
+Les seuils et la zone sont des exemples ; la zone pilote reste à choisir.
+
+**Pourquoi ce client** :
+1. Le propriétaire est une société : il est identifiable sans données personnelles.
+2. La sobriété foncière (objectif ZAN) pousse à réutiliser les terrains déjà artificialisés.
+3. Le socle est le même que pour le solaire : grands bâtiments, parkings, sociétés propriétaires.
+4. Le zonage suffit pour trier. Pas besoin de lire les règlements des PLU, qui sont l'avantage de Kel Foncier.
 
 ### Écartés pour l'instant
 
@@ -107,3 +119,4 @@ Ces critères portent sur le solaire. Ceux du développement foncier seront fix�
 | 2026-12-01 | Un modèle commun indépendant des cas d'usage ; le site est le rôle que chaque cas d'usage donne à un objet ([ADR-0002](adr/0002-modele-independant-des-cas-d-usage.md)). |
 | 2026-12-01 | Le développement foncier est construit dès maintenant, en parallèle du solaire. |
 | 2026-12-01 | La parcelle est le pivot des jointures ; les sites naissent des liens entre parcelles ([ADR-0003](adr/0003-parcelle-pivot-et-liens.md)). |
+| 2026-12-02 | Premier client du foncier : le foncier économique détenu par des sociétés. |

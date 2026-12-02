@@ -117,7 +117,7 @@ Décidé par l'[ADR-0003](../adr/0003-parcelle-pivot-et-liens.md).
 ### Développement foncier (construit en parallèle du solaire)
 
 - **Sites** : parcelles et unités foncières.
-- **Premier client et requête de référence** : à définir.
+- **Premier client** : le foncier économique détenu par des sociétés (voir le [cadrage](../cadrage.md)).
 - **Critères possibles** : surface, part non bâtie, zonage d'urbanisme, risques, dernière vente et son prix, permis récents à proximité, propriétaire personne morale ou non identifié, desserte.
 - **Limites connues** :
   - les propriétaires sont souvent des particuliers : leur identité n'est pas publique, et Radianz ne l'expose pas (statut « non identifié ») ;
@@ -218,7 +218,7 @@ Proposition issue de l'analyse de l'ODbL et des lignes directrices de l'OSMF (d�
 
 Elles sont traitées une par une dans la séance de cadrage :
 
-1. Le premier client et la requête de référence du développement foncier.
+1. Les règlements des PLU : zonage seul, ou extraction des règles (hauteur, emprise, reculs) ?
 2. L'architecture de licence.
 3. La reformulation du critère réseau de la requête de référence.
 4. Les identifiants, et la stabilité des objets d'un millésime à l'autre.
