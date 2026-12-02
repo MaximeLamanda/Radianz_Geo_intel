@@ -153,6 +153,36 @@ code{font-family:var(--mono);font-size:.8rem;background:var(--code);padding:1px 
 </section>
 
 <section>
+  <span class="eyebrow">Comparaison · Pappers Immobilier</span>
+  <h2>Les couches de Pappers Immobilier face à notre mappage</h2>
+  <p>Relevé sur une capture d'écran de la carte de Pappers Immobilier (2 décembre 2026). Leur fiche parcelle sert de référence de ce qu'un prospecteur s'attend à voir.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Couche Pappers</th><th>Équivalent Radianz</th><th>Source probable</th><th>État chez nous</th></tr></thead>
+    <tbody>
+    <tr><td>Parcelles, surface</td><td>Parcelle</td><td>cadastre Etalab</td><td><span class="st ok">prévu</span></td></tr>
+    <tr><td>Surface disponible</td><td>surface non bâtie (critère)</td><td>cadastre × BD TOPO</td><td><span class="st calc">prévu, calculé</span></td></tr>
+    <tr><td>Ventes</td><td>Transaction</td><td>DVF</td><td><span class="st ok">prévu</span></td></tr>
+    <tr><td>Prix médian au m²</td><td>prix de référence du secteur (critère)</td><td>DVF agrégé</td><td><span class="st part">à ajouter</span></td></tr>
+    <tr><td>Propriétaires</td><td>Droit, Organisation</td><td>DGFiP personnes morales, Sirene</td><td><span class="st ok">prévu</span></td></tr>
+    <tr><td>Bâtiments</td><td>Bâtiment</td><td>BD TOPO, RNB</td><td><span class="st ok">prévu</span></td></tr>
+    <tr><td>Occupants</td><td>Établissement occupant</td><td>Sirene géolocalisé</td><td><span class="st ok">prévu</span> + lieux Overture</td></tr>
+    <tr><td>Personnes liées</td><td>dirigeants des sociétés</td><td>RNE (INPI)</td><td><span class="st no">non prévu</span> données personnelles, à trancher</td></tr>
+    <tr><td>Fonds de commerce</td><td>ventes de fonds sur le site</td><td>BODACC</td><td><span class="st part">à ajouter</span></td></tr>
+    <tr><td>Aménagements</td><td>permis d'aménager, ZAC, lotissements</td><td>Sitadel, Géoportail de l'urbanisme</td><td><span class="st part">à ajouter</span></td></tr>
+    <tr><td>Permis</td><td>Autorisation d'urbanisme</td><td>Sitadel</td><td><span class="st part">jointure à vérifier</span></td></tr>
+    <tr><td>DPE</td><td>performance énergétique des bâtiments</td><td>ADEME (porte l'identifiant RNB)</td><td><span class="st part">à ajouter</span></td></tr>
+    <tr><td>Copropriétés</td><td>copropriété sur la parcelle</td><td>Registre national des copropriétés</td><td><span class="st part">à ajouter</span> peu utile en foncier économique</td></tr>
+    <tr><td>Urbanisme</td><td>Zone réglementaire, lien vers le règlement</td><td>Géoportail de l'urbanisme</td><td><span class="st ok">prévu</span></td></tr>
+    <tr><td>Occupation des sols</td><td>Occupation du sol</td><td>OCS GE</td><td><span class="st part">à ajouter</span></td></tr>
+    <tr><td>Composition des sols</td><td>nature du sol, sites pollués</td><td>BRGM, Géorisques (à vérifier)</td><td><span class="st part">à ajouter</span></td></tr>
+    <tr><td colspan="4"><strong>Ce que Radianz a en plus</strong> : toitures et parkings, ombrières et panneaux détectés, postes électriques Enedis, ensoleillement, unités foncières et portefeuilles, tri de masse par un agent IA, et une structure prévue pour plusieurs pays.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
   <span class="eyebrow">Brainstorm · bases pas encore intégrées</span>
   <h2>Ce qu'on pourrait ajouter, en s'inspirant de Kel Foncier</h2>
   <p>Pistes à discuter. Les points marqués « à vérifier » n'ont pas été confirmés sur la source. Le lien à la parcelle dit comment la base s'accroche au pivot : par l'IDU (direct), par le SIREN (via le propriétaire) ou par intersection géométrique.</p>
