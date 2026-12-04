@@ -20,17 +20,16 @@ Ce document dit où se placent les appels de modèles de vision dans Radianz : c
 
 ## À quel moment
 
-La détection de panneaux tourne à deux moments.
+**La détection ne tourne qu'à la demande, quand un agent appelle l'outil MCP `détecter`.** Radianz ne lance aucun calcul en lot de son côté, et il n'y a pas de seuil de surface : toute toiture et tout parking peuvent être passés au modèle.
 
-| Moment | Quoi | Déclencheur | Où |
-|---|---|---|---|
-| **En lot, à l'enrichissement** | toitures de plus de 1 000 m² d'emprise et parkings de plus de 1 500 m² **(seuils proposés)** | calcul par département, après la construction du modèle commun | machine de calcul, hors VPS |
-| **À la demande** | tout autre objet, ou un objet dont la détection porte sur une image plus ancienne que la dernière BD ORTHO | l'agent appelle l'outil MCP `détecter` | service de détection appelé par le serveur MCP |
+| Qui | Quoi | Comment |
+|---|---|---|
+| **L'agent, objet par objet** | une toiture ou un parking | il appelle `détecter` sur un site, par exemple avant d'en parler au prospecteur |
+| **L'agent, en lot** | une liste d'objets, par exemple le résultat d'une recherche | il appelle `détecter` avec la liste ; Radianz les traite à la suite |
 
-- Le lot couvre la requête de référence (« parkings de plus de 1 500 m² sans ombrières ») : sans lui, impossible de filtrer en masse.
-- La demande couvre les petits objets sans payer le calcul sur des millions de toitures.
-- **Une détection à la demande est écrite dans le modèle commun**, comme une détection du lot : la prochaine recherche en profite.
-- **Nouveau millésime de BD ORTHO (proposé)** : on relance le lot sur le département concerné. Les anciennes détections sont gardées, ce qui permet de dater une pose ou un démontage entre deux images.
+- **Chaque détection est écrite dans le modèle commun** : la prochaine recherche, par n'importe quel agent, en profite. La couverture de la détection grandit avec l'usage.
+- **Un objet jamais passé au modèle reste `unknown`** pour la détection. Le filtre « sans panneaux » de `rechercher` s'appuie alors sur les autres sources (OpenPVMapper) et sur les détections déjà faites ; l'agent peut lancer `détecter` sur la liste pour compléter.
+- **Rafraîchir** : si la dernière détection d'un objet porte sur une image plus ancienne que la dernière BD ORTHO, `détecter` relance le modèle. Les anciennes détections sont gardées, ce qui permet de dater une pose ou un démontage entre deux images.
 
 CoSIA, elle, s'intègre comme toute source : téléchargée en brut, croisée avec les parcelles dans la couche commune.
 
@@ -48,7 +47,6 @@ Chaque objet repéré par le modèle est une **Détection**. Elle garde tout ce 
 | `confidence` | 0,87 |
 | `model` | `radianz-yolo`, version |
 | `image` | dalle BD ORTHO, résolution, date de prise de vue |
-| `trigger` | `batch` ou `on_demand` |
 | `detected_at` | date de l'inférence |
 
 Identifiant : `RZ:DET:<uuid>`. Lien vers la toiture ou le parking par intersection géométrique.
@@ -105,7 +103,7 @@ La fiche d'un site montre toutes les sources. Un désaccord est une information 
 
 ## Côté serveur MCP
 
-- **`détecter`** (7e outil) : l'agent donne une toiture ou un parking. Radianz lance le modèle sur la dernière BD ORTHO si besoin, écrit le résultat dans le modèle commun, et renvoie les trois faits et l'image annotée.
+- **`détecter`** (7e outil) : l'agent donne une toiture, un parking ou une liste de ces objets (c'est ainsi qu'un lot est possible). Radianz lance le modèle sur la dernière BD ORTHO si besoin, écrit le résultat dans le modèle commun, et renvoie les trois faits et l'image annotée.
 - **`fiche`** : renvoie les faits de détection de chaque source et l'image annotée de la dernière détection. Elle ne lance pas le modèle : si l'objet n'a pas de détection, elle répond `existing_pv: unknown` et l'agent peut appeler `détecter`.
 - **L'image annotée est générée à la demande** : extrait de la BD ORTHO centré sur l'objet, polygones et labels dessinés par-dessus. On ne stocke pas d'image par objet : les polygones suffisent, et l'image suit toujours la dernière détection.
 
@@ -116,8 +114,7 @@ La fiche d'un site montre toutes les sources. Un désaccord est une information 
 
 ## Questions ouvertes
 
-1. Les seuils du lot : 1 000 m² d'emprise pour les toitures, 1 500 m² pour les parkings ?
-2. Le coût et le temps d'un appel `détecter` : faut-il le facturer comme `contacts` ?
-3. La couverture de CoSIA en Occitanie, et son millésime par département.
-4. Le service de détection : sur quelle machine il tourne pour la demande (le VPS n'a pas de GPU).
-5. Dans les autres pays : la détection suppose une orthophoto ouverte, absente au Royaume-Uni et en Italie (voir le [mappage](mappage.md)).
+1. Le coût et le temps d'un appel `détecter`, surtout sur une liste : faut-il le facturer comme `contacts`, et limiter la taille d'une liste ?
+2. La couverture de CoSIA en Occitanie, et son millésime par département.
+3. Le service de détection : sur quelle machine il tourne pour la demande (le VPS n'a pas de GPU).
+4. Dans les autres pays : la détection suppose une orthophoto ouverte, absente au Royaume-Uni et en Italie (voir le [mappage](mappage.md)).

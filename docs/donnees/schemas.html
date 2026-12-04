@@ -111,26 +111,22 @@ svg{width:100%;display:block}
 <path d="M 100,56 V 320" fill="none" stroke="#5c6161" stroke-width="1.2" marker-end="url(#arrow)"/>
 <text x="92" y="190" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.14em">S&#x27;APPUIE SUR</text>
 <text x="140" y="368" fill="#0d0f0f" font-size="14" font-family="'Source Serif 4', serif" text-anchor="start">Ouvrir un pays : écrire un fichier de mappage. Le modèle commun ne bouge pas.</text></svg></div></section>
-<section><p class="eyebrow">04 · Vision</p><h2>Où passent les modèles de vision</h2><p class="lead">Le modèle YOLO de Radianz repère les panneaux solaires sur la BD ORTHO, en lot pour les grands objets et à la demande via l'outil <code>détecter</code>. Chaque source garde son fait ; l'index solaire tranche par concordance. La végétation ne passe par aucun modèle Radianz : elle vient de CoSIA. Décidé le 4 décembre 2026 (ADR-0006).</p><div class="diagram-container"><svg viewBox="0 0 1180 520" style="min-width:1180px" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="vision-title vision-desc">
+<section><p class="eyebrow">04 · Vision</p><h2>Où passent les modèles de vision</h2><p class="lead">Le modèle YOLO de Radianz repère les panneaux solaires sur la BD ORTHO, uniquement quand un agent appelle l'outil <code>détecter</code>, sur un objet ou une liste, sans seuil de surface. Chaque résultat est écrit dans le modèle commun. Chaque source garde son fait ; l'index solaire tranche par concordance. La végétation ne passe par aucun modèle Radianz : elle vient de CoSIA. Décidé le 4 décembre 2026 (ADR-0006).</p><div class="diagram-container"><svg viewBox="0 0 1180 520" style="min-width:1180px" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="vision-title vision-desc">
 <title id="vision-title">Radianz, appels de modèles de vision</title><desc id="vision-desc">Le modèle YOLO de Radianz lit la BD ORTHO en lot et à la demande via l&#x27;outil détecter ; ses détections alimentent la toiture et le parking, puis l&#x27;index solaire. La végétation vient de CoSIA, croisée avec la parcelle, puis l&#x27;index foncier.</desc>
 <defs><marker id="arrow4" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5c6161"/></marker><marker id="arrow4-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2b4fe8"/></marker></defs>
 <rect width="100%" height="100%" fill="#f5f3ec"/>
-<text x="40" y="30" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.18em">SOURCES</text>
-<text x="240" y="30" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.18em">APPELS DE MODÈLE</text>
-<text x="470" y="30" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.18em">MODÈLE COMMUN</text>
-<text x="740" y="30" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.18em">INDEX</text>
-<text x="970" y="30" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.18em">SERVEUR MCP</text>
-<path d="M 1055,132 V 152 H 380 V 174" fill="none" stroke="#f5f3ec" stroke-width="6"/>
-<path d="M 1055,132 V 152 H 380 V 174" fill="none" stroke="#2b4fe8" stroke-width="1.2" marker-end="url(#arrow4-accent)" stroke-dasharray="5,4"/>
-<rect x="720" y="138" width="111" height="13" rx="2" fill="#f5f3ec"/><text x="725" y="148" fill="#2b4fe8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">APPEL À LA DEMANDE</text>
+<text x="40" y="22" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.18em">SOURCES</text>
+<text x="240" y="22" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.18em">APPELS DE MODÈLE</text>
+<text x="470" y="22" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.18em">MODÈLE COMMUN</text>
+<text x="740" y="22" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.18em">INDEX</text>
+<text x="970" y="22" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.18em">SERVEUR MCP</text>
+<path d="M 1055,52 V 40 H 325 V 50" fill="none" stroke="#f5f3ec" stroke-width="6"/>
+<path d="M 1055,52 V 40 H 325 V 50" fill="none" stroke="#2b4fe8" stroke-width="1.2" marker-end="url(#arrow4-accent)" stroke-dasharray="5,4"/>
+<rect x="720" y="34" width="234" height="13" rx="2" fill="#f5f3ec"/><text x="725" y="44" fill="#2b4fe8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">APPEL D&#x27;UN AGENT : UN OBJET OU UNE LISTE</text>
 <path d="M 190,92 H 238" fill="none" stroke="#f5f3ec" stroke-width="6"/>
 <path d="M 190,92 H 238" fill="none" stroke="#5c6161" stroke-width="1.2" marker-end="url(#arrow4)"/>
-<path d="M 190,110 H 214 V 208 H 238" fill="none" stroke="#f5f3ec" stroke-width="6"/>
-<path d="M 190,110 H 214 V 208 H 238" fill="none" stroke="#5c6161" stroke-width="1.2" marker-end="url(#arrow4)"/>
 <path d="M 410,92 H 468" fill="none" stroke="#f5f3ec" stroke-width="6"/>
-<path d="M 410,92 H 468" fill="none" stroke="#2b4fe8" stroke-width="1.2" marker-end="url(#arrow4-accent)"/>
-<path d="M 410,208 H 440 V 112 H 468" fill="none" stroke="#f5f3ec" stroke-width="6"/>
-<path d="M 410,208 H 440 V 112 H 468" fill="none" stroke="#2b4fe8" stroke-width="1.2" marker-end="url(#arrow4-accent)" stroke-dasharray="5,4"/>
+<path d="M 410,92 H 468" fill="none" stroke="#2b4fe8" stroke-width="1.2" marker-end="url(#arrow4-accent)" stroke-dasharray="5,4"/>
 <path d="M 570,132 V 174" fill="none" stroke="#f5f3ec" stroke-width="6"/>
 <path d="M 570,132 V 174" fill="none" stroke="#5c6161" stroke-width="1.2" marker-end="url(#arrow4)"/>
 <path d="M 190,304 H 450 V 236 H 468" fill="none" stroke="#f5f3ec" stroke-width="6"/>
@@ -164,15 +160,11 @@ svg{width:100%;display:block}
 <text x="54" y="392" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">IGN · DÉJÀ PRODUIT</text>
 <text x="54" y="410" fill="#0d0f0f" font-size="14" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">CoSIA</text>
 <text x="54" y="428" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">couverture du sol</text>
-<rect x="240" y="52" width="170" height="80" rx="6" fill="#f5f3ec"/><rect x="240" y="52" width="170" height="80" rx="6" fill="rgba(43,79,232,0.06)" stroke="#2b4fe8" stroke-width="1"/>
-<text x="254" y="72" fill="#2b4fe8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">MODÈLE · EN LOT</text>
+<rect x="240" y="52" width="170" height="80" rx="6" fill="#f5f3ec"/><rect x="240" y="52" width="170" height="80" rx="6" fill="rgba(43,79,232,0.06)" stroke="#2b4fe8" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="254" y="72" fill="#2b4fe8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">MODÈLE · À LA DEMANDE</text>
 <text x="254" y="90" fill="#0d0f0f" font-size="14" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">YOLO Radianz</text>
-<text x="254" y="108" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">toitures > 1 000 m²</text>
-<text x="254" y="123" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">parkings > 1 500 m²</text>
-<rect x="240" y="176" width="170" height="64" rx="6" fill="#f5f3ec"/><rect x="240" y="176" width="170" height="64" rx="6" fill="rgba(43,79,232,0.06)" stroke="#2b4fe8" stroke-width="1" stroke-dasharray="5,4"/>
-<text x="254" y="196" fill="#2b4fe8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">MODÈLE · À LA DEMANDE</text>
-<text x="254" y="214" fill="#0d0f0f" font-size="14" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">YOLO Radianz</text>
-<text x="254" y="232" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">tout autre objet</text>
+<text x="254" y="108" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">toute toiture ou parking,</text>
+<text x="254" y="123" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">sans seuil de surface</text>
 <rect x="240" y="372" width="170" height="64" rx="6" fill="#f5f3ec"/><rect x="240" y="372" width="170" height="64" rx="6" fill="#fbfaf6" stroke="#0d0f0f" stroke-width="1"/>
 <text x="254" y="392" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">PAS DE MODÈLE</text>
 <text x="254" y="410" fill="#0d0f0f" font-size="14" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">Croisement</text>
@@ -204,7 +196,7 @@ svg{width:100%;display:block}
 <rect x="970" y="52" width="170" height="80" rx="6" fill="#f5f3ec"/><rect x="970" y="52" width="170" height="80" rx="6" fill="rgba(43,79,232,0.06)" stroke="#2b4fe8" stroke-width="1"/>
 <text x="984" y="72" fill="#2b4fe8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">7E OUTIL</text>
 <text x="984" y="90" fill="#0d0f0f" font-size="14" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">détecter</text>
-<text x="984" y="108" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">une toiture ou un parking</text>
+<text x="984" y="108" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">un objet ou une liste</text>
 <text x="984" y="123" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">→ faits + image annotée</text>
 <rect x="970" y="260" width="170" height="80" rx="6" fill="#f5f3ec"/><rect x="970" y="260" width="170" height="80" rx="6" fill="#fbfaf6" stroke="#0d0f0f" stroke-width="1"/>
 <text x="984" y="280" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">OUTILS</text>

@@ -114,7 +114,7 @@ Pas d'objectifs chiffrés : la priorité est de construire l'outil (décision du
 | 2026-12-02 | Dirigeants des sociétés propriétaires affichés pour information, avec une interdiction de prospection dans les conditions d'utilisation ; contacts commerciaux via des fournisseurs externes routés par Treg ([ADR-0005](adr/0005-dirigeants-et-contacts.md)). |
 | 2026-12-02 | Serveur MCP : six outils communs aux cas d'usage, dont « contacts » ajouté le 2 décembre (voir [mcp.md](mcp.md)). |
 | 2026-12-04 | Détection : on détecte les panneaux solaires en toiture et sur parking (une ombrière est un parking couvert de panneaux) ; ni contour de parking ni arbres ([ADR-0006](adr/0006-appels-de-modeles-de-vision.md), [detection.md](donnees/detection.md)). |
-| 2026-12-04 | Détection en lot sur les objets au-dessus des seuils de l'index solaire, et à la demande via un 7e outil MCP `détecter`. |
+| 2026-12-04 | Détection uniquement à la demande via un 7e outil MCP `détecter`, sur un objet ou une liste, sans seuil de surface ; pas de lot lancé par Radianz. |
 | 2026-12-04 | La toiture et le parking portent `existing_pv`, `pv_area` et `pv_coverage` ; la détection garde ses polygones et labels pour renvoyer l'image annotée, générée à la demande. |
 | 2026-12-04 | Végétation par parcelle : lue dans CoSIA (IGN), sans modèle Radianz. |
 | 2026-12-04 | Plusieurs sources de panneaux : un fait par source, l'index solaire retient une valeur par une règle de concordance. |

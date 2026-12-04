@@ -72,7 +72,7 @@ Colonne « Cas d'usage » : **S** solaire, **F** développement foncier.
 | **Poste électrique** | Poste source, poste HTA/BT ou poste de transport | `substation_type`, `voltage` (kV), `operator`, code du gestionnaire | national (FR : code poste RTE à 5 caractères) | S |
 | **Capacité réseau** | Capacité d'accueil publiée pour un poste ou pour une zone | valeur (MW) **ou** classe (disponible, saturé…), géométrie ponctuelle **ou** zonale, `indicative` | — | S |
 | **Installation de production** | Installation photovoltaïque existante, connue par un registre | `capacity` (kWc), `commissioning_date`, niveau d'agrégation | registre national | S |
-| **Détection** | Objet repéré par vision par ordinateur sur une image aérienne | `detected_object` (`pv_panels`), polygone, `label`, `confidence`, version du modèle, image source et sa date, `trigger` (`batch`, `on_demand`) — voir [detection.md](detection.md) | `RZ:DET:<uuid>` | S |
+| **Détection** | Objet repéré par vision par ordinateur sur une image aérienne | `detected_object` (`pv_panels`), polygone, `label`, `confidence`, version du modèle, image source et sa date — voir [detection.md](detection.md) | `RZ:DET:<uuid>` | S |
 | **Profil d'entreprise** | Fiche d'une organisation achetée à un fournisseur payant (companydata.com ou autre) | SIREN, site web (URL), chiffre d'affaires, effectif, secteur | rattaché par le SIREN | S, F |
 | **Point d'intérêt** | Lieu d'activité tel qu'il apparaît publiquement (commerce, entrepôt, enseigne), issu d'Overture | nom, catégorie, marque, site web (URL), confiance | identifiant Overture (instable, référence seulement) | S, F |
 | **Ensoleillement** | Ressource solaire d'un point ou d'une maille | `irradiation` (kWh/m²/an), `specific_yield` (kWh/kWc/an) | — | S |
