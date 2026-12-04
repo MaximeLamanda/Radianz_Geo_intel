@@ -92,6 +92,7 @@ code{font-family:var(--mono);font-size:.8rem;background:var(--code);padding:1px 
     <tr class="ent"><td colspan="6">Parcelle <small>· pivot des jointures</small></td></tr>
     <tr><td class="attr">cadastral_reference, geometry, area</td><td>Cadastre Etalab</td><td>IDU (14 caractères), contour, contenance</td><td>—</td><td>Licence Ouverte</td><td><span class="st ok">ouvert</span></td></tr>
     <tr><td class="attr">lineage</td><td>Cadastre Etalab, millésimes successifs</td><td>comparaison des contours d'un millésime à l'autre</td><td>géométrie</td><td>Licence Ouverte</td><td><span class="st calc">calculé</span></td></tr>
+    <tr><td class="attr">vegetation_area, woody_area, impervious_area</td><td>IGN CoSIA (couverture du sol par IA)</td><td>classes végétales, ligneuses et imperméables croisées avec la parcelle</td><td>géométrie</td><td>licence ouverte IGN (à vérifier)</td><td><span class="st part">partiel</span> couverture Occitanie à vérifier</td></tr>
 
     <tr class="ent"><td colspan="6">Unité foncière <small>· foncier</small></td></tr>
     <tr><td class="attr">parcels, area</td><td>Parcelles + droits</td><td>parcelles contiguës ayant le même SIREN</td><td>IDU, SIREN</td><td>—</td><td><span class="st calc">calculé</span></td></tr>
@@ -105,13 +106,13 @@ code{font-family:var(--mono);font-size:.8rem;background:var(--code);padding:1px 
     <tr class="ent"><td colspan="6">Toiture <small>· solaire</small></td></tr>
     <tr><td class="attr">roof_material</td><td>IGN BD TOPO</td><td>matériau de toiture</td><td>bâtiment</td><td>Licence Ouverte 2.0</td><td><span class="st part">partiel</span> ½ des bâtiments</td></tr>
     <tr><td class="attr">slope, azimuth</td><td>IGN LiDAR HD</td><td>calcul sur le modèle de surface à 50 cm</td><td>géométrie</td><td>Licence Ouverte 2.0</td><td><span class="st part">partiel</span> couverture en cours</td></tr>
-    <tr><td class="attr">existing_pv</td><td>OpenPVMapper + détection YOLO Radianz sur BD ORTHO 20 cm</td><td>installation repérée, confiance</td><td>RNB, géométrie</td><td>CC BY (contient de l'OSM, à clarifier) / propriétaire</td><td><span class="st part">partiel</span> + <span class="st calc">calculé</span></td></tr>
+    <tr><td class="attr">existing_pv, pv_area, pv_coverage</td><td>OpenPVMapper + détection YOLO Radianz sur BD ORTHO 20 cm</td><td>panneaux repérés (contour, confiance) ; un fait par source, concordance calculée par l'index</td><td>RNB, géométrie</td><td>CC BY (contient de l'OSM, à clarifier) / propriétaire</td><td><span class="st part">partiel</span> + <span class="st calc">calculé</span></td></tr>
 
     <tr class="ent"><td colspan="6">Parking <small>· solaire</small></td></tr>
     <tr><td class="attr">geometry, area</td><td>Géoplateforme (plus de 500 m²) et BD TOPO</td><td>non mélangés aux contours OSM (licence ODbL)</td><td>—</td><td>—</td><td><span class="st no">exclu</span> contrôle de couverture seulement</td></tr>
     <tr><td class="attr">geometry, area, parking_type</td><td>OpenStreetMap, <code>amenity=parking</code></td><td><code>parking</code> (surface, multi-storey, underground, rooftop), contour</td><td>identifiant OSM</td><td>ODbL</td><td><span class="st part">couche OSM</span> seule source des contours</td></tr>
     <tr><td class="attr">capacity, access, fee, operator, name</td><td>OpenStreetMap</td><td><code>capacity</code>, <code>capacity:disabled</code>, <code>capacity:charging</code>, <code>access</code>, <code>fee</code>, <code>operator</code>, <code>name</code>, <code>surface</code>, <code>covered</code>, <code>park_ride</code></td><td>identifiant OSM</td><td>ODbL</td><td><span class="st part">couche OSM</span> renseignement variable</td></tr>
-    <tr><td class="attr">has_canopy</td><td>Détection YOLO Radianz sur BD ORTHO 20 cm</td><td>ombrière repérée, confiance</td><td>géométrie</td><td>propriétaire</td><td><span class="st calc">calculé</span></td></tr>
+    <tr><td class="attr">existing_pv, pv_area, pv_coverage</td><td>Détection YOLO Radianz sur BD ORTHO 20 cm</td><td>panneaux repérés sur le parking (ombrières), contour, confiance</td><td>géométrie</td><td>propriétaire</td><td><span class="st calc">calculé</span></td></tr>
 
     <tr class="ent"><td colspan="6">Droit et propriétaire</td></tr>
     <tr><td class="attr">owner, right_type</td><td>DGFiP, parcelles et locaux des personnes morales</td><td><code>siren</code>, code droit, forme juridique</td><td>IDU</td><td>Licence Ouverte 2.0</td><td><span class="st part">partiel</span> sociétés seulement</td></tr>

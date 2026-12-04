@@ -2,7 +2,7 @@
 
 **Statut** : proposition du 1er décembre 2026, issue de la [recherche](recherche/README.md). Les points marqués **(à trancher)** ou **(proposé)** sont discutés dans la séance de cadrage. Chaque décision prise est consignée dans un ADR.
 
-Voir aussi : le [mappage par pays](mappage.md), le [catalogue des sources françaises](sources-france.md), l'[ADR-0001](../adr/0001-modele-commun-multi-pays.md) (un modèle pour tous les pays), l'[ADR-0002](../adr/0002-modele-independant-des-cas-d-usage.md) (un modèle pour tous les cas d'usage) et l'[ADR-0003](../adr/0003-parcelle-pivot-et-liens.md) (la parcelle comme pivot).
+Voir aussi : le [mappage par pays](mappage.md), le [catalogue des sources françaises](sources-france.md), l'[ADR-0001](../adr/0001-modele-commun-multi-pays.md) (un modèle pour tous les pays), l'[ADR-0002](../adr/0002-modele-independant-des-cas-d-usage.md) (un modèle pour tous les cas d'usage) et l'[ADR-0003](../adr/0003-parcelle-pivot-et-liens.md) (la parcelle comme pivot). Les appels de modèles de vision sont décrits dans [detection.md](detection.md) ([ADR-0006](../adr/0006-appels-de-modeles-de-vision.md)).
 
 ## Ce que la recherche impose
 
@@ -56,11 +56,11 @@ Colonne « Cas d'usage » : **S** solaire, **F** développement foncier.
 
 | Entité | Définition | Attributs principaux | Identifiant | Cas d'usage |
 |---|---|---|---|---|
-| **Parcelle** | Unité du cadastre | `area` (m²), `cadastral_reference` | national (FR : IDU) | S, F |
+| **Parcelle** | Unité du cadastre | `area` (m²), `cadastral_reference`, `vegetation_area`, `woody_area`, `impervious_area` (m², CoSIA) | national (FR : IDU) | S, F |
 | **Unité foncière** | Ensemble de parcelles contiguës appartenant au même propriétaire | `area` (m²), nombre de parcelles | `RZ:UF:<uuid>` | F |
 | **Bâtiment** | Construction couverte | `footprint_area` (m²), `height` (m), `building_use`, `roof_material`, `construction_year` | national (FR : RNB) | S, F |
-| **Toiture** | Toit d'un bâtiment. Version 0 : une toiture par bâtiment ; les pans viendront avec le LiDAR | `roof_area` (m²), `slope` (°), `azimuth` (°), `existing_pv` (`yes`, `no`, `unknown`) | `<id du bâtiment>#roof-1` | S |
-| **Parking** | Aire de stationnement extérieure | `area` (m²), `parking_type` (`surface`, `multi_storey`, `underground`), `has_canopy` | national s'il existe, sinon `RZ:PARKING:<uuid>` | S |
+| **Toiture** | Toit d'un bâtiment. Version 0 : une toiture par bâtiment ; les pans viendront avec le LiDAR | `roof_area` (m²), `slope` (°), `azimuth` (°), `existing_pv` (`yes`, `no`, `unknown`), `pv_area` (m²), `pv_coverage` | `<id du bâtiment>#roof-1` | S |
+| **Parking** | Aire de stationnement extérieure | `area` (m²), `parking_type` (`surface`, `multi_storey`, `underground`), `existing_pv`, `pv_area` (m²), `pv_coverage` (panneaux détectés, donc ombrières) | national s'il existe, sinon `RZ:PARKING:<uuid>` | S |
 | **Droit** | Lien entre une parcelle (ou un local) et une organisation | `right_type` (pleine propriété, bail à construction, emphytéose, gestionnaire…), `valid_at` | — | S, F |
 | **Organisation** | Personne morale : société, association, personne publique | `name`, `legal_form` (ELF + code national), `activity` (NACE + code national), `status` (active, cessée), `headcount_band`, `is_company`, `is_public_body` | national (FR : SIREN) ; LEI s'il existe | S, F |
 | **Établissement** | Lieu d'activité d'une organisation, souvent l'occupant d'un bâtiment ou d'un parking | `activity`, `status`, position | national (FR : SIRET) | S, F |
@@ -72,7 +72,7 @@ Colonne « Cas d'usage » : **S** solaire, **F** développement foncier.
 | **Poste électrique** | Poste source, poste HTA/BT ou poste de transport | `substation_type`, `voltage` (kV), `operator`, code du gestionnaire | national (FR : code poste RTE à 5 caractères) | S |
 | **Capacité réseau** | Capacité d'accueil publiée pour un poste ou pour une zone | valeur (MW) **ou** classe (disponible, saturé…), géométrie ponctuelle **ou** zonale, `indicative` | — | S |
 | **Installation de production** | Installation photovoltaïque existante, connue par un registre | `capacity` (kWc), `commissioning_date`, niveau d'agrégation | registre national | S |
-| **Détection** | Objet repéré par vision par ordinateur sur une image aérienne | `detected_object` (`pv_panels`, `canopy`, `parking`), `confidence`, version du modèle, date de l'image | `RZ:DET:<uuid>` | S |
+| **Détection** | Objet repéré par vision par ordinateur sur une image aérienne | `detected_object` (`pv_panels`), polygone, `label`, `confidence`, version du modèle, image source et sa date, `trigger` (`batch`, `on_demand`) — voir [detection.md](detection.md) | `RZ:DET:<uuid>` | S |
 | **Profil d'entreprise** | Fiche d'une organisation achetée à un fournisseur payant (companydata.com ou autre) | SIREN, site web (URL), chiffre d'affaires, effectif, secteur | rattaché par le SIREN | S, F |
 | **Point d'intérêt** | Lieu d'activité tel qu'il apparaît publiquement (commerce, entrepôt, enseigne), issu d'Overture | nom, catégorie, marque, site web (URL), confiance | identifiant Overture (instable, référence seulement) | S, F |
 | **Ensoleillement** | Ressource solaire d'un point ou d'une maille | `irradiation` (kWh/m²/an), `specific_yield` (kWh/kWc/an) | — | S |

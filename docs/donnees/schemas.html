@@ -13,7 +13,7 @@ p.lead{color:#5c6161;max-width:68ch;line-height:1.5;margin-bottom:1rem}
 .diagram-container{width:100%;overflow-x:auto}
 svg{width:100%;display:block}
 </style></head><body><div class="frame">
-<header><p class="eyebrow">Radianz Geo Intel · cadrage du 2 décembre 2026</p><h1>Le modèle de données en trois schémas</h1></header>
+<header><p class="eyebrow">Radianz Geo Intel · cadrage des 2 et 4 décembre 2026</p><h1>Le modèle de données en quatre schémas</h1></header>
 <section><p class="eyebrow">01 · Architecture</p><h2>Vue d'ensemble</h2><p class="lead">Des sources publiques jusqu'à l'agent IA. Le calcul fabrique les réponses à l'avance ; le serveur MCP ne fait que les servir.</p><div class="diagram-container"><svg viewBox="0 0 1010 430" style="min-width:1010px" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="vue-ensemble-title vue-ensemble-desc">
 <title id="vue-ensemble-title">Radianz, vue d&#x27;ensemble</title><desc id="vue-ensemble-desc">Les sources publiques passent par le calcul et le mappage pour remplir le modèle commun, qui alimente un index par cas d&#x27;usage servi aux agents IA par le serveur MCP.</desc>
 <defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5c6161"/></marker>
@@ -111,4 +111,110 @@ svg{width:100%;display:block}
 <path d="M 100,56 V 320" fill="none" stroke="#5c6161" stroke-width="1.2" marker-end="url(#arrow)"/>
 <text x="92" y="190" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.14em">S&#x27;APPUIE SUR</text>
 <text x="140" y="368" fill="#0d0f0f" font-size="14" font-family="'Source Serif 4', serif" text-anchor="start">Ouvrir un pays : écrire un fichier de mappage. Le modèle commun ne bouge pas.</text></svg></div></section>
+<section><p class="eyebrow">04 · Vision</p><h2>Où passent les modèles de vision</h2><p class="lead">Le modèle YOLO de Radianz repère les panneaux solaires sur la BD ORTHO, en lot pour les grands objets et à la demande via l'outil <code>détecter</code>. Chaque source garde son fait ; l'index solaire tranche par concordance. La végétation ne passe par aucun modèle Radianz : elle vient de CoSIA. Décidé le 4 décembre 2026 (ADR-0006).</p><div class="diagram-container"><svg viewBox="0 0 1180 520" style="min-width:1180px" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="vision-title vision-desc">
+<title id="vision-title">Radianz, appels de modèles de vision</title><desc id="vision-desc">Le modèle YOLO de Radianz lit la BD ORTHO en lot et à la demande via l&#x27;outil détecter ; ses détections alimentent la toiture et le parking, puis l&#x27;index solaire. La végétation vient de CoSIA, croisée avec la parcelle, puis l&#x27;index foncier.</desc>
+<defs><marker id="arrow4" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5c6161"/></marker><marker id="arrow4-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2b4fe8"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f3ec"/>
+<text x="40" y="30" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.18em">SOURCES</text>
+<text x="240" y="30" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.18em">APPELS DE MODÈLE</text>
+<text x="470" y="30" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.18em">MODÈLE COMMUN</text>
+<text x="740" y="30" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.18em">INDEX</text>
+<text x="970" y="30" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.18em">SERVEUR MCP</text>
+<path d="M 1055,132 V 152 H 380 V 174" fill="none" stroke="#f5f3ec" stroke-width="6"/>
+<path d="M 1055,132 V 152 H 380 V 174" fill="none" stroke="#2b4fe8" stroke-width="1.2" marker-end="url(#arrow4-accent)" stroke-dasharray="5,4"/>
+<rect x="720" y="138" width="111" height="13" rx="2" fill="#f5f3ec"/><text x="725" y="148" fill="#2b4fe8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">APPEL À LA DEMANDE</text>
+<path d="M 190,92 H 238" fill="none" stroke="#f5f3ec" stroke-width="6"/>
+<path d="M 190,92 H 238" fill="none" stroke="#5c6161" stroke-width="1.2" marker-end="url(#arrow4)"/>
+<path d="M 190,110 H 214 V 208 H 238" fill="none" stroke="#f5f3ec" stroke-width="6"/>
+<path d="M 190,110 H 214 V 208 H 238" fill="none" stroke="#5c6161" stroke-width="1.2" marker-end="url(#arrow4)"/>
+<path d="M 410,92 H 468" fill="none" stroke="#f5f3ec" stroke-width="6"/>
+<path d="M 410,92 H 468" fill="none" stroke="#2b4fe8" stroke-width="1.2" marker-end="url(#arrow4-accent)"/>
+<path d="M 410,208 H 440 V 112 H 468" fill="none" stroke="#f5f3ec" stroke-width="6"/>
+<path d="M 410,208 H 440 V 112 H 468" fill="none" stroke="#2b4fe8" stroke-width="1.2" marker-end="url(#arrow4-accent)" stroke-dasharray="5,4"/>
+<path d="M 570,132 V 174" fill="none" stroke="#f5f3ec" stroke-width="6"/>
+<path d="M 570,132 V 174" fill="none" stroke="#5c6161" stroke-width="1.2" marker-end="url(#arrow4)"/>
+<path d="M 190,304 H 450 V 236 H 468" fill="none" stroke="#f5f3ec" stroke-width="6"/>
+<path d="M 190,304 H 450 V 236 H 468" fill="none" stroke="#5c6161" stroke-width="1.2" marker-end="url(#arrow4)"/>
+<rect x="250" y="290" width="111" height="13" rx="2" fill="#f5f3ec"/><text x="255" y="300" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">UN FAIT PAR SOURCE</text>
+<path d="M 670,216 H 738" fill="none" stroke="#f5f3ec" stroke-width="6"/>
+<path d="M 670,216 H 738" fill="none" stroke="#5c6161" stroke-width="1.2" marker-end="url(#arrow4)"/>
+<path d="M 670,72 H 968" fill="none" stroke="#f5f3ec" stroke-width="6"/>
+<path d="M 670,72 H 968" fill="none" stroke="#2b4fe8" stroke-width="1.2" marker-end="url(#arrow4-accent)" stroke-dasharray="5,4"/>
+<rect x="760" y="58" width="128" height="13" rx="2" fill="#f5f3ec"/><text x="765" y="68" fill="#2b4fe8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">ÉCRIT + IMAGE ANNOTÉE</text>
+<path d="M 190,404 H 238" fill="none" stroke="#f5f3ec" stroke-width="6"/>
+<path d="M 190,404 H 238" fill="none" stroke="#5c6161" stroke-width="1.2" marker-end="url(#arrow4)"/>
+<path d="M 410,404 H 468" fill="none" stroke="#f5f3ec" stroke-width="6"/>
+<path d="M 410,404 H 468" fill="none" stroke="#5c6161" stroke-width="1.2" marker-end="url(#arrow4)"/>
+<path d="M 670,404 H 738" fill="none" stroke="#f5f3ec" stroke-width="6"/>
+<path d="M 670,404 H 738" fill="none" stroke="#5c6161" stroke-width="1.2" marker-end="url(#arrow4)"/>
+<path d="M 910,216 H 935 V 290 H 968" fill="none" stroke="#f5f3ec" stroke-width="6"/>
+<path d="M 910,216 H 935 V 290 H 968" fill="none" stroke="#5c6161" stroke-width="1.2" marker-end="url(#arrow4)"/>
+<path d="M 910,404 H 935 V 312 H 968" fill="none" stroke="#f5f3ec" stroke-width="6"/>
+<path d="M 910,404 H 935 V 312 H 968" fill="none" stroke="#5c6161" stroke-width="1.2" marker-end="url(#arrow4)"/>
+<rect x="580" y="150" width="77" height="13" rx="2" fill="#f5f3ec"/><text x="585" y="160" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">INTERSECTION</text>
+<rect x="40" y="60" width="150" height="64" rx="6" fill="#f5f3ec"/><rect x="40" y="60" width="150" height="64" rx="6" fill="#fbfaf6" stroke="#0d0f0f" stroke-width="1"/>
+<text x="54" y="80" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">IGN · IMAGE</text>
+<text x="54" y="98" fill="#0d0f0f" font-size="14" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">BD ORTHO</text>
+<text x="54" y="116" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">20 cm, par département</text>
+<rect x="40" y="272" width="150" height="64" rx="6" fill="#f5f3ec"/><rect x="40" y="272" width="150" height="64" rx="6" fill="#fbfaf6" stroke="#0d0f0f" stroke-width="1"/>
+<text x="54" y="292" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">OUVERT</text>
+<text x="54" y="310" fill="#0d0f0f" font-size="14" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">OpenPVMapper</text>
+<text x="54" y="328" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">panneaux en toiture</text>
+<rect x="40" y="372" width="150" height="64" rx="6" fill="#f5f3ec"/><rect x="40" y="372" width="150" height="64" rx="6" fill="#fbfaf6" stroke="#0d0f0f" stroke-width="1"/>
+<text x="54" y="392" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">IGN · DÉJÀ PRODUIT</text>
+<text x="54" y="410" fill="#0d0f0f" font-size="14" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">CoSIA</text>
+<text x="54" y="428" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">couverture du sol</text>
+<rect x="240" y="52" width="170" height="80" rx="6" fill="#f5f3ec"/><rect x="240" y="52" width="170" height="80" rx="6" fill="rgba(43,79,232,0.06)" stroke="#2b4fe8" stroke-width="1"/>
+<text x="254" y="72" fill="#2b4fe8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">MODÈLE · EN LOT</text>
+<text x="254" y="90" fill="#0d0f0f" font-size="14" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">YOLO Radianz</text>
+<text x="254" y="108" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">toitures > 1 000 m²</text>
+<text x="254" y="123" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">parkings > 1 500 m²</text>
+<rect x="240" y="176" width="170" height="64" rx="6" fill="#f5f3ec"/><rect x="240" y="176" width="170" height="64" rx="6" fill="rgba(43,79,232,0.06)" stroke="#2b4fe8" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="254" y="196" fill="#2b4fe8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">MODÈLE · À LA DEMANDE</text>
+<text x="254" y="214" fill="#0d0f0f" font-size="14" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">YOLO Radianz</text>
+<text x="254" y="232" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">tout autre objet</text>
+<rect x="240" y="372" width="170" height="64" rx="6" fill="#f5f3ec"/><rect x="240" y="372" width="170" height="64" rx="6" fill="#fbfaf6" stroke="#0d0f0f" stroke-width="1"/>
+<text x="254" y="392" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">PAS DE MODÈLE</text>
+<text x="254" y="410" fill="#0d0f0f" font-size="14" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">Croisement</text>
+<text x="254" y="428" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">CoSIA × parcelles</text>
+<rect x="470" y="52" width="200" height="80" rx="6" fill="#f5f3ec"/><rect x="470" y="52" width="200" height="80" rx="6" fill="#fbfaf6" stroke="#0d0f0f" stroke-width="1"/>
+<text x="484" y="72" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">ENTITÉ</text>
+<text x="484" y="90" fill="#0d0f0f" font-size="14" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">Détection</text>
+<text x="484" y="108" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">polygone, label, confiance,</text>
+<text x="484" y="123" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">image source et date</text>
+<rect x="470" y="176" width="200" height="80" rx="6" fill="#f5f3ec"/><rect x="470" y="176" width="200" height="80" rx="6" fill="#fbfaf6" stroke="#0d0f0f" stroke-width="1"/>
+<text x="484" y="196" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">ENTITÉS</text>
+<text x="484" y="214" fill="#0d0f0f" font-size="14" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">Toiture, parking</text>
+<text x="484" y="232" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">existing_pv, pv_area,</text>
+<text x="484" y="247" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">pv_coverage</text>
+<rect x="470" y="364" width="200" height="80" rx="6" fill="#f5f3ec"/><rect x="470" y="364" width="200" height="80" rx="6" fill="#fbfaf6" stroke="#0d0f0f" stroke-width="1"/>
+<text x="484" y="384" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">ENTITÉ · PIVOT</text>
+<text x="484" y="402" fill="#0d0f0f" font-size="14" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">Parcelle</text>
+<text x="484" y="420" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">vegetation_area, woody_area,</text>
+<text x="484" y="435" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">impervious_area</text>
+<rect x="740" y="176" width="170" height="80" rx="6" fill="#f5f3ec"/><rect x="740" y="176" width="170" height="80" rx="6" fill="#fbfaf6" stroke="#0d0f0f" stroke-width="1"/>
+<text x="754" y="196" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">CAS D&#x27;USAGE</text>
+<text x="754" y="214" fill="#0d0f0f" font-size="14" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">Index solaire</text>
+<text x="754" y="232" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">concordance des sources,</text>
+<text x="754" y="247" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">surface libre, kWc</text>
+<rect x="740" y="372" width="170" height="64" rx="6" fill="#f5f3ec"/><rect x="740" y="372" width="170" height="64" rx="6" fill="#fbfaf6" stroke="#0d0f0f" stroke-width="1"/>
+<text x="754" y="392" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">CAS D&#x27;USAGE</text>
+<text x="754" y="410" fill="#0d0f0f" font-size="14" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">Index foncier</text>
+<text x="754" y="428" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">somme par unité foncière</text>
+<rect x="970" y="52" width="170" height="80" rx="6" fill="#f5f3ec"/><rect x="970" y="52" width="170" height="80" rx="6" fill="rgba(43,79,232,0.06)" stroke="#2b4fe8" stroke-width="1"/>
+<text x="984" y="72" fill="#2b4fe8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">7E OUTIL</text>
+<text x="984" y="90" fill="#0d0f0f" font-size="14" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">détecter</text>
+<text x="984" y="108" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">une toiture ou un parking</text>
+<text x="984" y="123" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">→ faits + image annotée</text>
+<rect x="970" y="260" width="170" height="80" rx="6" fill="#f5f3ec"/><rect x="970" y="260" width="170" height="80" rx="6" fill="#fbfaf6" stroke="#0d0f0f" stroke-width="1"/>
+<text x="984" y="280" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">OUTILS</text>
+<text x="984" y="298" fill="#0d0f0f" font-size="14" font-family="'Geist', system-ui, sans-serif" text-anchor="start" font-weight="600">rechercher, fiche</text>
+<text x="984" y="316" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">lisent l&#x27;index et</text>
+<text x="984" y="331" fill="#6a6f6f" font-size="9.5" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start">les faits sourcés</text>
+<line x1="40" y1="478" x2="1140" y2="478" stroke="rgba(13,15,15,0.14)"/>
+<text x="40" y="496" fill="#5c6161" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LÉGENDE</text>
+<rect x="120" y="487" width="14" height="10" rx="2" fill="rgba(43,79,232,0.06)" stroke="#2b4fe8"/><text x="140" y="496" fill="#5c6161" font-size="9" font-family="'Geist', system-ui, sans-serif">Appel du modèle de vision</text>
+<rect x="300.0" y="487" width="14" height="10" rx="2" fill="#fbfaf6" stroke="#0d0f0f"/><text x="320.0" y="496" fill="#5c6161" font-size="9" font-family="'Geist', system-ui, sans-serif">Source, entité, index</text>
+<rect x="459.2" y="487" width="14" height="10" rx="2" fill="rgba(43,79,232,0.06)" stroke="#2b4fe8" stroke-dasharray="3,2"/><text x="479.2" y="496" fill="#5c6161" font-size="9" font-family="'Geist', system-ui, sans-serif">À la demande</text>
+</svg></div></section>
 </div></body></html>
