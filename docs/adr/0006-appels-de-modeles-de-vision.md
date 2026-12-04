@@ -25,4 +25,4 @@ Le 2 décembre, on a décidé d'utiliser le modèle YOLO de Radianz sur la BD OR
 
 - Le serveur MCP passe à sept outils ([mcp.md](../mcp.md)).
 - L'[ADR-0004](0004-parkings-openstreetmap-couche-separee.md) mentionnait des parkings repérés par la détection : ce n'est plus prévu, les contours viennent d'OSM seul.
-- Le service de détection à la demande a besoin d'une machine avec GPU, ou d'un service externe : le VPS n'en a pas.
+- Le modèle est léger et tourne sur CPU : le service de détection peut tourner sur le VPS, sans GPU.

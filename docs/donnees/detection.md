@@ -107,6 +107,10 @@ La fiche d'un site montre toutes les sources. Un désaccord est une information 
 - **`fiche`** : renvoie les faits de détection de chaque source et l'image annotée de la dernière détection. Elle ne lance pas le modèle : si l'objet n'a pas de détection, elle répond `existing_pv: unknown` et l'agent peut appeler `détecter`.
 - **L'image annotée est générée à la demande** : extrait de la BD ORTHO centré sur l'objet, polygones et labels dessinés par-dessus. On ne stocke pas d'image par objet : les polygones suffisent, et l'image suit toujours la dernière détection.
 
+## Où tourne le modèle
+
+Le modèle YOLO est léger et tourne sur CPU : pas besoin de GPU. Le service de détection peut tourner sur le VPS, à côté du serveur MCP. Le temps de traitement d'une longue liste reste à mesurer.
+
 ## Licences
 
 - Les détections Radianz sont des données propres. Selon les lignes directrices de l'OSMF, elles ne relèvent pas de l'ODbL, même quand elles portent sur un parking dont le contour vient d'OSM : elles y sont rattachées par référence, comme les autres attributs Radianz ([ADR-0004](../adr/0004-parkings-openstreetmap-couche-separee.md)).
@@ -116,5 +120,4 @@ La fiche d'un site montre toutes les sources. Un désaccord est une information 
 
 1. Le coût et le temps d'un appel `détecter`, surtout sur une liste : faut-il le facturer comme `contacts`, et limiter la taille d'une liste ?
 2. La couverture de CoSIA en Occitanie, et son millésime par département.
-3. Le service de détection : sur quelle machine il tourne pour la demande (le VPS n'a pas de GPU).
-4. Dans les autres pays : la détection suppose une orthophoto ouverte, absente au Royaume-Uni et en Italie (voir le [mappage](mappage.md)).
+3. Dans les autres pays : la détection suppose une orthophoto ouverte, absente au Royaume-Uni et en Italie (voir le [mappage](mappage.md)).
