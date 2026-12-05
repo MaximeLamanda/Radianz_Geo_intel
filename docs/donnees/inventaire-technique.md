@@ -8,7 +8,7 @@ Ce document complète le [mappage France](mappage-france.html), qui dit quelle s
 
 ## 0. L'essentiel
 
-1. **Le mappage France utilise une trentaine de sources à stocker** et cinq services interrogés à la demande (API Recherche d'entreprises, RNE, BODACC, Treg, service d'images de la Géoplateforme). Chacune a ici son point d'accès, son format, son millésime et son volume. Trois attributs du mappage n'ont pas encore de source téléchargeable : la capacité réseau (Caparéseau exclu, zones en contrainte d'Enedis sans fichier), la pente et l'orientation des toitures (LiDAR HD trop lourd en l'état, voir le point 6) et la couche Géoplateforme des parkings de plus de 500 m², gardée en contrôle de couverture.
+1. **Le mappage France utilise une trentaine de sources à stocker** et cinq services interrogés à la demande (API Recherche d'entreprises, RNE, BODACC, Treg, service d'images de la Géoplateforme). Chacune a ici son point d'accès, son format, son millésime et son volume. Trois attributs du mappage n'ont pas encore de source utilisable : la capacité réseau (le fichier Caparéseau existe, 3 119 postes, mais sa réutilisation demande l'accord écrit de RTE ; les zones en contrainte d'Enedis n'ont pas de fichier), la pente et l'orientation des toitures (LiDAR HD trop lourd en l'état, voir le point 6) et la couche Géoplateforme des parkings de plus de 500 m², gardée en contrôle de couverture.
 2. **Téléchargement brut, Occitanie : environ 29 Go**, dont 12,7 Go pour la seule CoSIA. **France entière : environ 180 Go**, dont environ 95 Go de CoSIA (extrapolé). Sans CoSIA, le brut de l'Occitanie tombe à 17 Go.
 3. **En base PostGIS, Occitanie : environ 25 Go** index compris (estimation). La parcelle domine : environ 14 millions de parcelles en Occitanie (estimation), 93,9 millions en France. **France : environ 155 Go**.
 4. **Les index de recherche sont petits** : environ 1 Go pour l'Occitanie, une douzaine de Go pour la France. C'est le seul niveau que le [modèle](modele.md) place d'office sur le VPS.
@@ -78,7 +78,7 @@ Les identifiants sont ceux du [catalogue](sources-france.md). « Occ. » = Occit
 | `openpvmapper` | Zenodo (juillet 2026) | GeoJSON zippé : « enriched » 298 Mo, « raw » 651 Mo | juillet 2026 | 0,3 Go (fichier national) | 1 135 850 installations en toiture | ≈ 0,15 / 1 Go | V1 |
 | `osm-parking`, `osm-power`, `osm-solar` | Geofabrik : `midi-pyrenees-latest.osm.pbf` (349 Mo) et `languedoc-roussillon-latest.osm.pbf` (259 Mo) ; `france-latest.osm.pbf` (4,8 Go) | PBF, quotidien | 5 décembre 2026 | **0,61 / 4,8 Go** | on n'extrait que `amenity=parking`, `power=*`, `generator:source=solar` (osmium) ; le PBF est jeté | ≈ 0,3 / 2,5 Go, **dans une base séparée** ([ADR-0004](../adr/0004-parkings-openstreetmap-couche-separee.md)) | V1 |
 | `pvgis` | API PVGIS du JRC | JSON | — | — | grille précalculée : environ 2 900 points à 5 km pour l'Occitanie (72 724 km²), environ 22 000 pour la France | négligeable | V1 (calcul une fois) |
-| `capareseau` | — | — | — | — | — | 0 | **exclu** (pas de licence ; décision du 2/12/2026) |
+| `capareseau` | www.capareseau.fr : fichier national CSV par poste source (version du 8 juillet 2026, 3 119 postes, coordonnées Lambert 93) ; republié par la Géoplateforme en couche `CAPACITE.ACCUEIL.ELECTRIQUE` (WMS-V et WMTS, « capacité d'accueil … S3REnR (en MW) ») | CSV ; image | en vigueur par région | < 5 Mo | 3 119 postes sources : capacité réservée, restant à affecter, disponible sans travaux, en file d'attente, raccordée | < 0,01 Go | **à décider** : les mentions légales exigent toujours une « autorisation préalable et écrite de RTE » pour réutiliser le contenu (lues le 5/12/2026) ; la licence de la couche Géoplateforme n'est pas indiquée dans ses métadonnées |
 | `enedis-zones-contrainte` | aucun fichier trouvé au 1/12/2026 | — | juillet 2026 | — | — | 0 | **manquant** |
 
 ### 2.4 Urbanisme, risques, sols, environnement
@@ -147,7 +147,7 @@ Chaque ligne du [mappage France](mappage-france.html) a été rapprochée d'une 
 | Pollution et sols · CASIAS, SIS, ICPE, friches, argiles | `georisques`, `cartofriches` | ✅ |
 | Réseau · poste HTA/BT le plus proche | `enedis-postes-htabt` | ✅ |
 | Réseau · poste source de la commune | `registre-national-prod` | ✅ |
-| Réseau · capacité d'accueil | `capareseau`, `enedis-zones-contrainte` | ❌ exclu ou sans fichier |
+| Réseau · capacité d'accueil | `capareseau` (fichier national ou couche Géoplateforme), `enedis-zones-contrainte` | ⚠️ données disponibles et légères (3 119 postes), réutilisation soumise à l'accord écrit de RTE ; zones en contrainte sans fichier |
 | Installations existantes, productible | `registre-national-prod`, `pvgis` | ✅ |
 | Unité administrative | `ign-admin-express` | ✅ |
 | Desserte · distance à l'autoroute | BD TOPO, tronçons de route | ✅ (dans le GeoPackage BD TOPO) |
@@ -255,7 +255,7 @@ Le [modèle](modele.md) prévoit d'archiver le brut « par source et par millés
 3. **Service d'images de la Géoplateforme** : résolution servie, quotas, millésime de prise de vue (voir § 5).
 4. **Couche Géoplateforme des parkings de plus de 500 m²** : nom de la ressource dans les flux de téléchargement non trouvé ce jour.
 5. **Pente et orientation des toitures** : choisir entre un calcul LiDAR HD hors VPS sur les seuls grands bâtiments, ou abandonner l'attribut en V1.
-6. **Zones en contrainte d'Enedis** : toujours aucun fichier téléchargeable.
+6. **Capacité d'accueil** : le fichier Caparéseau est léger et la Géoplateforme l'affiche, mais RTE demande toujours une autorisation écrite (grt-webmaster-rte@rte-france.com). Les zones en contrainte d'Enedis n'ont toujours aucun fichier téléchargeable.
 7. **Stockage des faits** : l'enveloppe par valeur du [modèle](modele.md#lenveloppe-dun-fait) doit être servie par l'API, mais stockée par lot. Ce choix de stockage n'est pas encore écrit dans un ADR.
 8. **Changement de plan Hostinger** : vérifier qu'on peut passer du KVM 2 au KVM 4 sans réinstaller le serveur.
 9. **Volumes estimés et non relevés** : BAN, Sitadel, Géorisques, WFS du GPU, BODACC, et toutes les valeurs « France » de CoSIA, OCS GE et du cadastre.
