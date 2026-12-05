@@ -1,0 +1,239 @@
+<title>Mappage des données Radianz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout : une chaîne de jointure en tête, puis une table par famille d'entités (modèle fixe | source France | champ | jointure | état) */
+:root{
+  --bg:#f5f7f6; --surface:#fff; --fg:#17211d; --muted:#5b6b64; --line:#d5ddd9;
+  --accent:#0f7a5c; --accent-soft:#dcefe7; --sun:#b07408; --sun-soft:#f8ecd2; --red:#b23a2e; --red-soft:#f6dfdc; --code:#eef2f0;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111816; --surface:#18221f; --fg:#e4ece8; --muted:#94a69e; --line:#2c3a35;
+  --accent:#4cc49b; --accent-soft:#1c3a30; --sun:#e5b04a; --sun-soft:#3a2f17; --red:#ef8a7e; --red-soft:#3e2220; --code:#1f2b27; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111816; --surface:#18221f; --fg:#e4ece8; --muted:#94a69e; --line:#2c3a35;
+  --accent:#4cc49b; --accent-soft:#1c3a30; --sun:#e5b04a; --sun-soft:#3a2f17; --red:#ef8a7e; --red-soft:#3e2220; --code:#1f2b27; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:1.9rem} h2{font-size:1.3rem}
+p{margin:0;max-width:72ch}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+section{display:flex;flex-direction:column;gap:14px}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.layer{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.layer b{font-family:var(--display)}
+.layer small{color:var(--muted)}
+.fixed{border-color:var(--accent);background:var(--accent-soft)}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--mono);font-size:.82rem}
+.chain span{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.chain i{font-style:normal;color:var(--muted)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:.88rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:500;background:var(--bg)}
+tr.ent td{background:var(--accent-soft);font-family:var(--display);font-weight:700;font-size:.95rem}
+tr.ent td small{font-family:var(--body);font-weight:400;color:var(--muted)}
+code{font-family:var(--mono);font-size:.8rem;background:var(--code);padding:1px 5px;border-radius:4px}
+.attr{font-family:var(--mono);font-size:.8rem}
+.st{display:inline-block;font-family:var(--mono);font-size:.7rem;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.ok{background:var(--accent-soft);color:var(--accent)}
+.part{background:var(--sun-soft);color:var(--sun)}
+.calc{background:var(--code);color:var(--muted)}
+.no{background:var(--red-soft);color:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.85rem;color:var(--muted);align-items:center}
+.note{border-left:3px solid var(--accent);padding:2px 0 2px 12px}
+@media (max-width:760px){.layers{grid-template-columns:1fr} h1{font-size:1.5rem}}
+</style>
+
+<div class="wrap">
+
+<header style="display:flex;flex-direction:column;gap:10px">
+  <span class="eyebrow">Radianz Geo Intel · mappage des données, France</span>
+  <h1>Chaque attribut du modèle, sa source et son champ</h1>
+  <p>Version du 2 décembre 2026, issue de la recherche du 1er décembre. Elle sert les deux cas d'usage : le solaire en toiture et parking, et le foncier économique.</p>
+</header>
+
+<section>
+  <h2>Trois couches, une seule fixe</h2>
+  <div class="layers">
+    <div class="layer fixed"><span class="eyebrow">ne change jamais</span><b>Modèle commun</b><small>Les entités et leurs attributs, avec des noms neutres : <code>owner</code>, <code>building_footprint</code>. Identique dans tous les pays.</small></div>
+    <div class="layer"><span class="eyebrow">un fichier par pays</span><b>Mappage</b><small>Pour chaque attribut : la source, le champ, la jointure, la licence, la couverture. C'est ce tableau.</small></div>
+    <div class="layer"><span class="eyebrow">change souvent</span><b>Sources</b><small>Les jeux publiés par l'IGN, la DGFiP, l'INSEE, Enedis… avec leurs noms de champs et leurs millésimes.</small></div>
+  </div>
+</section>
+
+<section>
+  <h2>La chaîne de jointure</h2>
+  <p>Tout passe par la parcelle. Le lien entre un objet et sa parcelle est toujours géométrique ; ensuite, les identifiants prennent le relais.</p>
+  <div class="chain">
+    <span>toiture · parking</span><i>→ intersection →</i>
+    <span>parcelle (IDU)</span><i>→ IDU →</i>
+    <span>droit (DGFiP)</span><i>→ SIREN →</i>
+    <span>organisation (Sirene)</span><i>→ SIRET →</i>
+    <span>établissements</span>
+  </div>
+  <div class="legend">
+    <span class="st ok">ouvert</span> donnée disponible et exploitable
+    <span class="st part">partiel</span> couverture ou licence incomplète
+    <span class="st calc">calculé</span> produit par Radianz
+    <span class="st no">exclu</span> non utilisable
+  </div>
+</section>
+
+<section>
+  <h2>Mappage France</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Attribut du modèle</th><th>Source</th><th>Champ ou méthode</th><th>Jointure</th><th>Licence</th><th>État</th></tr></thead>
+    <tbody>
+
+    <tr class="ent"><td colspan="6">Parcelle <small>· pivot des jointures</small></td></tr>
+    <tr><td class="attr">cadastral_reference, geometry, area</td><td>Cadastre Etalab</td><td>IDU (14 caractères), contour, contenance</td><td>—</td><td>Licence Ouverte</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr><td class="attr">lineage</td><td>Cadastre Etalab, millésimes successifs</td><td>comparaison des contours d'un millésime à l'autre</td><td>géométrie</td><td>Licence Ouverte</td><td><span class="st calc">calculé</span></td></tr>
+    <tr><td class="attr">vegetation_area, woody_area, impervious_area</td><td>IGN CoSIA (couverture du sol par IA)</td><td>classes végétales, ligneuses et imperméables croisées avec la parcelle</td><td>géométrie</td><td>licence ouverte IGN (à vérifier)</td><td><span class="st part">partiel</span> couverture Occitanie à vérifier</td></tr>
+
+    <tr class="ent"><td colspan="6">Unité foncière <small>· foncier</small></td></tr>
+    <tr><td class="attr">parcels, area</td><td>Parcelles + droits</td><td>parcelles contiguës ayant le même SIREN</td><td>IDU, SIREN</td><td>—</td><td><span class="st calc">calculé</span></td></tr>
+
+    <tr class="ent"><td colspan="6">Bâtiment</td></tr>
+    <tr><td class="attr">geometry, footprint_area, height</td><td>IGN BD TOPO, classe bâtiment</td><td>contour, <code>hauteur</code></td><td>RNB</td><td>Licence Ouverte 2.0</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr><td class="attr">building_use</td><td>IGN BD TOPO</td><td><code>usage_1</code>, <code>usage_2</code></td><td>RNB</td><td>Licence Ouverte 2.0</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr><td class="attr">national_id, parcels</td><td>Référentiel national des bâtiments</td><td>identifiant RNB, parcelles avec taux de recouvrement</td><td>IDU</td><td>Licence Ouverte 2.0</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr><td class="attr">built_ratio</td><td>BD TOPO × cadastre</td><td>surface bâtie / surface de la parcelle</td><td>géométrie</td><td>—</td><td><span class="st calc">calculé</span></td></tr>
+
+    <tr class="ent"><td colspan="6">Toiture <small>· solaire</small></td></tr>
+    <tr><td class="attr">roof_material</td><td>IGN BD TOPO</td><td>matériau de toiture</td><td>bâtiment</td><td>Licence Ouverte 2.0</td><td><span class="st part">partiel</span> ½ des bâtiments</td></tr>
+    <tr><td class="attr">slope, azimuth</td><td>IGN LiDAR HD</td><td>calcul sur le modèle de surface à 50 cm</td><td>géométrie</td><td>Licence Ouverte 2.0</td><td><span class="st part">partiel</span> couverture en cours</td></tr>
+    <tr><td class="attr">existing_pv, pv_area, pv_coverage</td><td>OpenPVMapper + détection YOLO Radianz sur BD ORTHO 20 cm</td><td>panneaux repérés (contour, confiance) ; un fait par source, concordance calculée par l'index</td><td>RNB, géométrie</td><td>CC BY (contient de l'OSM, à clarifier) / propriétaire</td><td><span class="st part">partiel</span> + <span class="st calc">calculé</span></td></tr>
+
+    <tr class="ent"><td colspan="6">Parking <small>· solaire</small></td></tr>
+    <tr><td class="attr">geometry, area</td><td>Géoplateforme (plus de 500 m²) et BD TOPO</td><td>non mélangés aux contours OSM (licence ODbL)</td><td>—</td><td>—</td><td><span class="st no">exclu</span> contrôle de couverture seulement</td></tr>
+    <tr><td class="attr">geometry, area, parking_type</td><td>OpenStreetMap, <code>amenity=parking</code></td><td><code>parking</code> (surface, multi-storey, underground, rooftop), contour</td><td>identifiant OSM</td><td>ODbL</td><td><span class="st part">couche OSM</span> seule source des contours</td></tr>
+    <tr><td class="attr">capacity, access, fee, operator, name</td><td>OpenStreetMap</td><td><code>capacity</code>, <code>capacity:disabled</code>, <code>capacity:charging</code>, <code>access</code>, <code>fee</code>, <code>operator</code>, <code>name</code>, <code>surface</code>, <code>covered</code>, <code>park_ride</code></td><td>identifiant OSM</td><td>ODbL</td><td><span class="st part">couche OSM</span> renseignement variable</td></tr>
+    <tr><td class="attr">existing_pv, pv_area, pv_coverage</td><td>Détection YOLO Radianz sur BD ORTHO 20 cm</td><td>panneaux repérés sur le parking (ombrières), contour, confiance</td><td>géométrie</td><td>propriétaire</td><td><span class="st calc">calculé</span></td></tr>
+
+    <tr class="ent"><td colspan="6">Droit et propriétaire</td></tr>
+    <tr><td class="attr">owner, right_type</td><td>DGFiP, parcelles et locaux des personnes morales</td><td><code>siren</code>, code droit, forme juridique</td><td>IDU</td><td>Licence Ouverte 2.0</td><td><span class="st part">partiel</span> sociétés seulement</td></tr>
+
+    <tr class="ent"><td colspan="6">Organisation</td></tr>
+    <tr><td class="attr">name, legal_form, activity, status</td><td>INSEE Sirene, unités légales</td><td>dénomination, catégorie juridique, APE (NAF 2025 en janvier 2027), état</td><td>SIREN</td><td>Licence Ouverte 2.0</td><td><span class="st ok">ouvert</span></td></tr>
+
+    <tr class="ent"><td colspan="6">Établissement et occupant</td></tr>
+    <tr><td class="attr">occupant</td><td>INSEE Sirene géolocalisé</td><td>SIRET dont la position tombe dans le bâtiment ou le parking</td><td>géométrie, SIRET</td><td>Licence Ouverte 2.0</td><td><span class="st ok">ouvert</span></td></tr>
+
+    <tr><td class="attr">occupant_place</td><td>Overture Maps, thème places</td><td>nom, catégorie, marque, <code>confidence</code></td><td>géométrie</td><td>CDLA-Permissive 2.0</td><td><span class="st part">partiel</span> identifiants instables</td></tr>
+
+    <tr class="ent"><td colspan="6">Zone réglementaire</td></tr>
+    <tr><td class="attr">zoning</td><td>Géoportail de l'urbanisme, zones</td><td><code>typezone</code> (U, AU, A, N), <code>libelle</code></td><td>géométrie</td><td>Licence Ouverte</td><td><span class="st part">partiel</span> 26 177 communes</td></tr>
+    <tr><td class="attr">zoning_regulation</td><td>Géoportail de l'urbanisme, documents</td><td>lien vers le règlement (PDF) de la zone, que l'agent lit lui-même</td><td>zone</td><td>Licence Ouverte</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr><td class="attr">heritage</td><td>Géoportail de l'urbanisme, servitudes</td><td>AC1, AC2, AC4</td><td>géométrie</td><td>Licence Ouverte</td><td><span class="st part">partiel</span></td></tr>
+    <tr><td class="attr">flood_hazard</td><td>Géorisques</td><td>zones inondables, PPR</td><td>géométrie</td><td>Licence Ouverte 2.0</td><td><span class="st ok">ouvert</span></td></tr>
+
+    <tr class="ent"><td colspan="6">Transaction et permis <small>· foncier</small></td></tr>
+    <tr><td class="attr">last_sale</td><td>DGFiP DVF</td><td>date, valeur foncière (pas de ré-identification)</td><td>IDU</td><td>Licence Ouverte 2.0 + CGU</td><td><span class="st ok">ouvert</span> 5 ans</td></tr>
+    <tr><td class="attr">sector_median_price</td><td>Statistiques DVF (Etalab)</td><td>prix médian au m² par commune et par section cadastrale, juillet 2021 à juin 2026</td><td>code commune, section</td><td>Licence Ouverte</td><td><span class="st ok">ouvert</span> calcul maison pour le foncier économique</td></tr>
+    <tr><td class="attr">permits</td><td>SDES Sitadel (PC, DP, PA, PD)</td><td><code>SEC_CADASTRE1..25</code>, <code>NUM_CADASTRE1..25</code>, nature, état, <code>SIREN_DEM</code>, depuis 2013</td><td>IDU reconstruit, à valider contre le cadastre</td><td>Licence Ouverte</td><td><span class="st part">partiel</span> section 96,5 %, SIREN 61 % (Haute-Garonne) ; PV sans surface de plancher absent</td></tr>
+    <tr><td class="attr">development_zone</td><td>Géoportail de l'urbanisme (informations, ZAC)</td><td>périmètres de ZAC (<code>TYPEINF</code> 02)</td><td>intersection</td><td>Licence Ouverte (à vérifier)</td><td><span class="st part">partiel</span></td></tr>
+
+    <tr class="ent"><td colspan="6">Vie de la société propriétaire <small>· via le SIREN</small></td></tr>
+    <tr><td class="attr">legal_events</td><td>BODACC (DILA)</td><td>procédures collectives, ventes de fonds de commerce, depuis 2008</td><td>SIREN (champ <code>registre</code>)</td><td>Licence Ouverte</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr><td class="attr">officers</td><td>RNE (INPI), API Recherche d'entreprises</td><td>nom, prénoms, qualité ; pas d'adresse personnelle</td><td>SIREN</td><td>licence INPI : <strong>pas de prospection</strong> avec les données personnelles</td><td><span class="st part">affiché pour information</span> interdiction reprise dans les conditions d'utilisation</td></tr>
+    <tr><td class="attr">contacts</td><td>Fournisseurs de contacts via le routeur Treg (Apollo ou autres)</td><td>décideurs, e-mail et téléphone professionnels, à la demande</td><td>nom de la société, domaine, SIREN</td><td>conditions de chaque fournisseur</td><td><span class="st calc">à la demande</span> payant à l'appel</td></tr>
+
+    <tr class="ent"><td colspan="6">Bâtiment, compléments</td></tr>
+    <tr><td class="attr">energy_performance</td><td>DPE (ADEME), logements et tertiaire</td><td>étiquette, consommation, présence de PV</td><td><code>id_rnb</code> (≈ 51 % logements, 43 % tertiaire)</td><td>Licence Ouverte 2.0</td><td><span class="st part">partiel</span></td></tr>
+
+    <tr class="ent"><td colspan="6">Pollution et sols</td></tr>
+    <tr><td class="attr">polluted_site</td><td>Géorisques : CASIAS, SIS, ex-BASOL</td><td>polygones des sites</td><td>intersection</td><td>Licence Ouverte 2.0</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr><td class="attr">classified_facility</td><td>Géorisques : ICPE</td><td>points, régime, état</td><td>SIRET, intersection</td><td>Licence Ouverte 2.0</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr><td class="attr">brownfield</td><td>Cartofriches (Cerema)</td><td>friches, parcelles listées dans <code>unite_fonciere_refcad</code></td><td>IDU (format à vérifier)</td><td>Licence Ouverte 2.0</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr><td class="attr">clay_hazard</td><td>Géorisques, carte argiles 2026</td><td>exposition au retrait-gonflement des argiles</td><td>intersection</td><td>Licence Ouverte 2.0</td><td><span class="st ok">ouvert</span> seul indicateur de sol à la parcelle</td></tr>
+
+    <tr class="ent"><td colspan="6">Réseau électrique <small>· solaire</small></td></tr>
+    <tr><td class="attr">nearest_substation</td><td>Enedis, postes HTA/BT</td><td>position du poste, distance</td><td>géométrie</td><td>Licence Ouverte 2.0</td><td><span class="st ok">ouvert</span> sans capacité</td></tr>
+    <tr><td class="attr">source_substation</td><td>Registre national des installations (ODRÉ)</td><td>poste source par commune</td><td>code INSEE</td><td>Licence Ouverte 2.0</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr><td class="attr">grid_capacity</td><td>Caparéseau</td><td>capacité par poste source</td><td>—</td><td>aucune licence ouverte</td><td><span class="st no">exclu</span> pas de demande à RTE</td></tr>
+
+    <tr class="ent"><td colspan="6">Installation existante et ensoleillement <small>· solaire</small></td></tr>
+    <tr><td class="attr">existing_installations</td><td>Registre national des installations</td><td>installations de 36 kW et plus, par commune</td><td>code INSEE</td><td>Licence Ouverte 2.0</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr><td class="attr">specific_yield</td><td>PVGIS (JRC)</td><td>kWh/kWc/an, grille précalculée</td><td>géométrie</td><td>attribution</td><td><span class="st ok">ouvert</span></td></tr>
+
+    <tr class="ent"><td colspan="6">Unité administrative</td></tr>
+    <tr><td class="attr">admin_units</td><td>IGN ADMIN EXPRESS, INSEE COG</td><td>commune, département, région ; codes NUTS et LAU</td><td>code INSEE</td><td>Licence Ouverte 2.0</td><td><span class="st ok">ouvert</span></td></tr>
+
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Les noms de la première colonne sont ceux du modèle commun : ils restent les mêmes dans tous les pays. Les autres colonnes changent d'un pays à l'autre. En Espagne, par exemple, la ligne <code>owner</code> deviendrait « indisponible » et <code>nearest_substation</code> viendrait des fichiers des distributeurs.</p>
+</section>
+
+<section>
+  <span class="eyebrow">Comparaison · Pappers Immobilier</span>
+  <h2>Les couches de Pappers Immobilier face à notre mappage</h2>
+  <p>Relevé sur une capture d'écran de la carte de Pappers Immobilier (2 décembre 2026). Leur fiche parcelle sert de référence de ce qu'un prospecteur s'attend à voir.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Couche Pappers</th><th>Équivalent Radianz</th><th>Source probable</th><th>État chez nous</th></tr></thead>
+    <tbody>
+    <tr><td>Parcelles, surface</td><td>Parcelle</td><td>cadastre Etalab</td><td><span class="st ok">prévu</span></td></tr>
+    <tr><td>Surface disponible</td><td>surface non bâtie (critère)</td><td>cadastre × BD TOPO</td><td><span class="st calc">prévu, calculé</span></td></tr>
+    <tr><td>Ventes</td><td>Transaction</td><td>DVF</td><td><span class="st ok">prévu</span></td></tr>
+    <tr><td>Prix médian au m²</td><td>prix de référence du secteur (critère)</td><td>DVF agrégé</td><td><span class="st part">à ajouter</span></td></tr>
+    <tr><td>Propriétaires</td><td>Droit, Organisation</td><td>DGFiP personnes morales, Sirene</td><td><span class="st ok">prévu</span></td></tr>
+    <tr><td>Bâtiments</td><td>Bâtiment</td><td>BD TOPO, RNB</td><td><span class="st ok">prévu</span></td></tr>
+    <tr><td>Occupants</td><td>Établissement occupant</td><td>Sirene géolocalisé</td><td><span class="st ok">prévu</span> + lieux Overture</td></tr>
+    <tr><td>Personnes liées</td><td>dirigeants des sociétés</td><td>RNE (INPI)</td><td><span class="st no">non prévu</span> données personnelles, à trancher</td></tr>
+    <tr><td>Fonds de commerce</td><td>ventes de fonds sur le site</td><td>BODACC</td><td><span class="st part">à ajouter</span></td></tr>
+    <tr><td>Aménagements</td><td>permis d'aménager, ZAC, lotissements</td><td>Sitadel, Géoportail de l'urbanisme</td><td><span class="st part">à ajouter</span></td></tr>
+    <tr><td>Permis</td><td>Autorisation d'urbanisme</td><td>Sitadel</td><td><span class="st part">jointure à vérifier</span></td></tr>
+    <tr><td>DPE</td><td>performance énergétique des bâtiments</td><td>ADEME (porte l'identifiant RNB)</td><td><span class="st part">à ajouter</span></td></tr>
+    <tr><td>Copropriétés</td><td>copropriété sur la parcelle</td><td>Registre national des copropriétés</td><td><span class="st part">à ajouter</span> peu utile en foncier économique</td></tr>
+    <tr><td>Urbanisme</td><td>Zone réglementaire, lien vers le règlement</td><td>Géoportail de l'urbanisme</td><td><span class="st ok">prévu</span></td></tr>
+    <tr><td>Occupation des sols</td><td>Occupation du sol</td><td>OCS GE</td><td><span class="st part">à ajouter</span></td></tr>
+    <tr><td>Composition des sols</td><td>nature du sol, sites pollués</td><td>BRGM, Géorisques (à vérifier)</td><td><span class="st part">à ajouter</span></td></tr>
+    <tr><td colspan="4"><strong>Ce que Radianz a en plus</strong> : toitures et parkings, ombrières et panneaux détectés, postes électriques Enedis, ensoleillement, unités foncières et portefeuilles, tri de masse par un agent IA, et une structure prévue pour plusieurs pays.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Brainstorm · bases pas encore intégrées</span>
+  <h2>Ce qu'on pourrait ajouter, en s'inspirant de Kel Foncier</h2>
+  <p>Pistes à discuter. Les points marqués « à vérifier » n'ont pas été confirmés sur la source. Le lien à la parcelle dit comment la base s'accroche au pivot : par l'IDU (direct), par le SIREN (via le propriétaire) ou par intersection géométrique.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Base</th><th>Ce qu'elle apporte</th><th>Lien à la parcelle</th><th>Cas d'usage</th><th>Ouverture</th></tr></thead>
+    <tbody>
+    <tr class="ent"><td colspan="5">Vie de la parcelle</td></tr>
+    <tr><td>Autorisations d'urbanisme (Sitadel, SDES)</td><td>permis de construire, d'aménager, de démolir, déclarations préalables : nature, surface créée, état (autorisé, commencé, achevé), demandeur s'il est une société</td><td>références cadastrales du terrain (à vérifier), sinon adresse ; SIREN du demandeur</td><td>foncier, solaire</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr><td>Ventes (DVF, déjà prévu)</td><td>historique des ventes sur 5 ans, prix au m² du secteur</td><td>IDU direct</td><td>foncier</td><td><span class="st ok">ouvert</span> CGU</td></tr>
+    <tr><td>Prescriptions du PLU (Géoportail de l'urbanisme)</td><td>emplacements réservés, espaces boisés classés, OAP, périmètres de ZAC et de préemption quand ils sont saisis</td><td>intersection</td><td>foncier</td><td><span class="st part">partiel</span></td></tr>
+    <tr class="ent"><td colspan="5">Santé du propriétaire</td></tr>
+    <tr><td>BODACC</td><td>procédures collectives (redressement, liquidation), ventes de fonds : un terrain qui va se libérer</td><td>SIREN du propriétaire</td><td>foncier</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr><td>Sirene, historique</td><td>établissements fermés sur le site, date de création, effectif : un site qui se vide</td><td>SIREN, SIRET</td><td>foncier, solaire</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr class="ent"><td colspan="5">Passé industriel et pollution</td></tr>
+    <tr><td>Sites pollués (CASIAS, ex-BASIAS ; SIS ; BASOL) sur Géorisques</td><td>anciens sites industriels, secteurs d'information sur les sols : coût de dépollution, mais aussi gisement de friches</td><td>intersection ou adresse</td><td>foncier</td><td><span class="st ok">ouvert</span> à vérifier</td></tr>
+    <tr><td>Installations classées (ICPE)</td><td>activité industrielle réglementée, régime, état (en activité, cessée)</td><td>SIRET, intersection</td><td>foncier, solaire</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr><td>Cartofriches (Cerema)</td><td>inventaire des friches</td><td>intersection, parfois IDU (à vérifier)</td><td>foncier</td><td><span class="st part">à vérifier</span></td></tr>
+    <tr><td>Inventaires des zones d'activités économiques</td><td>taux de vacance des ZAE, imposés aux intercommunalités par la loi Climat et résilience</td><td>IDU ou intersection</td><td>foncier</td><td><span class="st part">à vérifier</span> publication inégale</td></tr>
+    <tr class="ent"><td colspan="5">Contraintes et qualité du site</td></tr>
+    <tr><td>Autres risques (Géorisques)</td><td>argiles, cavités, PPRT, radon, sismicité</td><td>intersection</td><td>foncier, solaire</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr><td>Nature (INPN)</td><td>Natura 2000, ZNIEFF, zones humides</td><td>intersection</td><td>foncier, solaire</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr><td>Bruit des aéroports (PEB)</td><td>zones où construire des logements est limité</td><td>intersection</td><td>foncier</td><td><span class="st part">à vérifier</span></td></tr>
+    <tr><td>Occupation du sol (OCS GE)</td><td>surfaces artificialisées ou non : lecture ZAN de la parcelle</td><td>intersection</td><td>foncier</td><td><span class="st part">partiel</span> couverture en cours</td></tr>
+    <tr class="ent"><td colspan="5">Desserte</td></tr>
+    <tr><td>Routes, échangeurs, gares (BD TOPO, OSM)</td><td>distance à l'autoroute, à la gare : critère clé en logistique</td><td>calcul de distance</td><td>foncier</td><td><span class="st ok">ouvert</span></td></tr>
+    <tr><td>Fibre (ARCEP, Ma connexion internet)</td><td>locaux raccordables à la fibre</td><td>adresse</td><td>foncier</td><td><span class="st ok">ouvert</span> à vérifier</td></tr>
+    <tr class="ent"><td colspan="5">Ce que Kel Foncier a et qu'on ne peut pas reprendre</td></tr>
+    <tr><td>Propriétaires particuliers, occupants nominatifs, syndics</td><td>coordonnées des personnes</td><td>—</td><td>—</td><td><span class="st no">exclu</span> données personnelles</td></tr>
+    <tr><td>Fichiers fonciers, DV3F, LOVAC</td><td>propriété détaillée, locaux vacants</td><td>IDU</td><td>—</td><td><span class="st no">exclu</span> réservés aux acteurs publics</td></tr>
+    <tr><td>Faisabilité calculée par d'anciens instructeurs</td><td>constructibilité règle par règle</td><td>—</td><td>—</td><td><span class="st calc">remplacé</span> lien vers le règlement, lu par l'agent</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+</div>
