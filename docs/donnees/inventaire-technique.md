@@ -231,6 +231,23 @@ Offres relevées sur hostinger.com le 5 décembre 2026 (prix sur 24 mois, hors t
 
 **Recommandation.** Passer au **KVM 4** pour le pilote Occitanie (scénario C). Il laisse de la place pour garder le brut, refaire un import et tester la France sur deux ou trois départements de plus. Le KVM 8 ne se justifie qu'au moment d'étendre à toute la France, et même alors le brut doit partir hors du VPS.
 
+### 6.4 Deux niveaux : stocké et à la demande (décision du 5 décembre 2026)
+
+**Règle retenue** : on stocke les critères qui filtrent ou classent dans les [requêtes de référence](../cadrage.md), plus toutes les sources nationales légères (moins de 1 Go compressé pour la zone). Le reste est lu **à la demande**, sur un objet ou sur le top N d'une recherche, dans les services publics de la Géoplateforme ou par API. Chaque résultat est écrit comme un fait, comme pour la détection : la base s'enrichit à mesure qu'elle sert.
+
+| Niveau | Sources | Comment |
+| --- | --- | --- |
+| **Stocké** (tri de masse et fiche) | cadastre, BD TOPO (classes utiles), RNB, BAN, ADMIN EXPRESS, DGFiP personnes morales, Sirene et sa géolocalisation, Overture, postes Enedis, registre national, ORE, OpenPVMapper, OSM (base séparée), PVGIS (grille), GPU (zonage, servitudes, ZAC), Mérimée, Géorisques, Cartofriches, DVF et ses statistiques, Sitadel, DPE (colonnes utiles), INPN et ZAER | téléchargement, import PostGIS, mise à jour au rythme de la source (§ 7) |
+| **À la demande** | **CoSIA** (végétation, ligneux, imperméable) | service WMS-R de la Géoplateforme, couche `IGNF_COSIA_2024-2026` : une image PNG sur l'emprise de la parcelle, puis comptage des pixels par couleur de classe dans le contour. Testé le 5/12/2026 sur 200 × 200 m à Toulouse : réponse en PNG de 60 Ko, classes lisibles. |
+| | **Pente et orientation des toitures** | même service, couche `ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES.MNS` : le service annonce un TIFF « style normal pour des valeurs brutes » (format `image/x-bil;bits=32` disponible) ; calcul de la pente et de l'azimut sur l'emprise du bâtiment |
+| | **BD ORTHO pour le YOLO** | extrait par objet (§ 5) ; le WFS `ORTHOIMAGERY.ORTHOPHOTOS.GRAPHE-MOSAIQUAGE:graphe_bdortho` donne la date de prise de vue |
+| | **OCS GE** | 1,76 Go pour l'Occitanie : au-dessus du seuil, lue à la demande comme CoSIA |
+| | BODACC, dirigeants (RNE, Recherche d'entreprises), contacts (Treg), BDNB | API, par SIREN ou par identifiant RNB |
+
+**Effet sur la place (Occitanie, estimation)** : le brut passe d'environ 29 Go à **environ 15 Go** (CoSIA et OCS GE sortent), la base perd moins de 1 Go, le pic de décompression tombe à environ 5 Go (un département de BD TOPO). Total sur le VPS : **environ 70 Go sans garder le brut, environ 85 Go en le gardant**. Le KVM 2 actuel (100 Go) suffit pour le pilote ; le KVM 4 ou un équivalent (§ 6.3) redevient utile pour la RAM des jointures et pour la France.
+
+**Ce que ce choix introduit** : une dépendance à la disponibilité et aux quotas des services de la Géoplateforme (non vérifiés), un temps de réponse par objet (plusieurs appels pour un top 20), et des faits datés de leur lecture, à rafraîchir quand la source change de millésime.
+
 ---
 
 ## 7. Mises à jour et millésimes
@@ -252,7 +269,7 @@ Le [modèle](modele.md) prévoit d'archiver le brut « par source et par millés
 
 1. **Mesurer au lieu d'estimer** : importer un département (la Haute-Garonne) et relever la taille réelle des tables. Les règles du § 6.1 seront corrigées à partir de cette mesure.
 2. **Nombre de parcelles et de bâtiments en Occitanie** : à compter au premier import.
-3. **Service d'images de la Géoplateforme** : résolution servie, quotas, millésime de prise de vue (voir § 5).
+3. **Services de la Géoplateforme** (images, CoSIA, MNS) : résolution servie, quotas et disponibilité, dont dépend tout le niveau « à la demande » (voir § 5 et § 6.4).
 4. **Couche Géoplateforme des parkings de plus de 500 m²** : nom de la ressource dans les flux de téléchargement non trouvé ce jour.
 5. **Pente et orientation des toitures** : choisir entre un calcul LiDAR HD hors VPS sur les seuls grands bâtiments, ou abandonner l'attribut en V1.
 6. **Capacité d'accueil** : le fichier Caparéseau est léger et la Géoplateforme l'affiche, mais RTE demande toujours une autorisation écrite (grt-webmaster-rte@rte-france.com). Les zones en contrainte d'Enedis n'ont toujours aucun fichier téléchargeable.
