@@ -31,7 +31,7 @@ Ce document dit où se placent les appels de modèles de vision dans Radianz : c
 - **Un objet jamais passé au modèle reste `unknown`** pour la détection. Le filtre « sans panneaux » de `rechercher` s'appuie alors sur les autres sources (OpenPVMapper) et sur les détections déjà faites ; l'agent peut lancer `détecter` sur la liste pour compléter.
 - **Rafraîchir** : si la dernière détection d'un objet porte sur une image plus ancienne que la dernière BD ORTHO, `détecter` relance le modèle. Les anciennes détections sont gardées, ce qui permet de dater une pose ou un démontage entre deux images.
 
-CoSIA, elle, s'intègre comme toute source : téléchargée en brut, croisée avec les parcelles dans la couche commune.
+CoSIA, elle, n'est pas téléchargée : depuis le 5 décembre 2026, l'outil `enrichir` la lit à la demande dans le service d'images de la Géoplateforme, sur une parcelle ou une liste, et écrit les trois surfaces dans le modèle commun ([ADR-0007](../adr/0007-donnees-stockees-et-a-la-demande.md)).
 
 ## Ce que la détection écrit
 
