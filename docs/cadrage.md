@@ -73,6 +73,7 @@ Pas d'objectifs chiffrés : la priorité est de construire l'outil (décision du
 - [Modèle commun](donnees/modele.md) : entités, faits sourcés, identifiants, licences.
 - [Mappage par pays](donnees/mappage.md) : quelle source remplit quel critère, dans huit pays.
 - [Catalogue des sources françaises](donnees/sources-france.md).
+- [Inventaire technique des sources](donnees/inventaire-technique.md) : accès, volumes et place nécessaire sur le VPS.
 - [Notes de recherche](donnees/recherche/README.md) du 1er décembre 2026.
 
 ## Risques et questions ouvertes
@@ -87,7 +88,7 @@ Pas d'objectifs chiffrés : la priorité est de construire l'outil (décision du
 11. **Promesse publique à revoir** : le site radianz.tech affirme « Radianz n'expose pas de données nominatives sur des personnes physiques ». Afficher les dirigeants la contredit.
 8. **Changement de nomenclature** : la NAF 2025 remplace la NAF rév. 2 dans Sirene en janvier 2027.
 9. **Deux cas d'usage en parallèle** : construire le solaire et le foncier en même temps risque de disperser l'effort. Le socle commun (parcelles, propriétaires, bâtiments) limite ce risque, car il n'est construit qu'une fois.
-10. **Index foncier à dimensionner** : il compterait des dizaines de millions de parcelles, ce qui pèse lourd pour le VPS actuel.
+10. **Index foncier à dimensionner** : il compterait des dizaines de millions de parcelles, ce qui pèse lourd pour le VPS actuel. Estimation du 5 décembre 2026 dans l'[inventaire technique](donnees/inventaire-technique.md) : environ 75 à 110 Go pour l'Occitanie complète, environ 310 Go pour la France sans le brut.
 
 ## Journal des décisions
 

@@ -4,6 +4,8 @@
 - [recherche/fr-foncier-bati.md](recherche/fr-foncier-bati.md) pour le foncier, le bâti, les entreprises et l'imagerie ;
 - [recherche/fr-energie-contraintes.md](recherche/fr-energie-contraintes.md) pour le réseau, l'ensoleillement, les contraintes et la réglementation.
 
+Les points d'accès, formats et volumes de chaque source, et la place nécessaire sur le VPS, sont dans l'[inventaire technique](inventaire-technique.md) (5 décembre 2026).
+
 Priorités : **P0** indispensable pour la requête de référence ; **P1** améliore la qualification des sites ; **P2** utile plus tard ou pour d'autres cibles.
 
 ## Foncier, bâti, entreprises, imagerie
