@@ -233,7 +233,7 @@ Offres relevées sur hostinger.com le 5 décembre 2026 (prix sur 24 mois, hors t
 
 ### 6.4 Deux niveaux : stocké et à la demande (décision du 5 décembre 2026)
 
-**Règle retenue** : on stocke les critères qui filtrent ou classent dans les [requêtes de référence](../cadrage.md), plus toutes les sources nationales légères (moins de 1 Go compressé pour la zone). Le reste est lu **à la demande**, sur un objet ou sur le top N d'une recherche, dans les services publics de la Géoplateforme ou par API. Chaque résultat est écrit comme un fait, comme pour la détection : la base s'enrichit à mesure qu'elle sert.
+**Règle retenue** : on stocke les critères qui filtrent ou classent dans les [requêtes de référence](../cadrage.md), plus toutes les sources nationales légères (moins de 1 Go compressé pour la zone). Le reste est lu **à la demande** par l'outil MCP `enrichir` (la BD ORTHO par `détecter`), sur un objet ou sur le top N d'une recherche, dans les services publics de la Géoplateforme ou par API. Chaque résultat est écrit comme un fait, comme pour la détection : la base s'enrichit à mesure qu'elle sert.
 
 | Niveau | Sources | Comment |
 | --- | --- | --- |
