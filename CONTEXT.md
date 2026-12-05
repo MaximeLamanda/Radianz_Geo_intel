@@ -56,13 +56,14 @@ Toit d'un bâtiment.
 Aire de stationnement extérieure.
 
 **Ombrière** :
-Structure qui couvre des places de stationnement et porte des panneaux photovoltaïques.
+Structure qui couvre des places de stationnement et porte des panneaux photovoltaïques. Pour la détection, c'est un parking où l'on repère des panneaux.
 
 **Installation existante** :
 Panneaux déjà posés, connus par un registre ou repérés par une détection.
 
 **Détection** :
-Objet repéré par vision par ordinateur sur une image aérienne (panneaux, ombrière, parking), avec un niveau de confiance.
+Panneaux solaires repérés par vision par ordinateur sur une image aérienne, en toiture ou sur un parking, avec leur contour, leur label et un niveau de confiance. Elle se fait à la demande d'un agent, via l'outil `détecter`, sur un objet ou une liste.
+_À éviter_ : prédiction
 
 ### Foncier
 
