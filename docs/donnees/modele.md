@@ -26,7 +26,7 @@ Voir aussi : le [mappage par pays](mappage.md), le [catalogue des sources franç
 9. **Les identifiants sont typés par pays et par schéma** : `FR:IDU:…`, `FR:RNB:…`, `FR:SIREN:…`, `ES:RC:…`. Les identifiants instables, comme ceux d'Overture (6,55 % des lieux renouvelés en novembre 2026), servent de références, jamais de pivot.
 10. **Les nomenclatures européennes servent de pivot** : formes juridiques ISO 20275 (ELF), activités NACE, unités SI. Le code national est conservé à côté.
 11. **La licence est suivie champ par champ, et OpenStreetMap est isolé (à trancher).** Voir la section Licences.
-12. **Deux niveaux de service (à trancher)** : des index de recherche légers servis par le VPS, et des référentiels complets traités ailleurs ou interrogés à la demande.
+12. **Deux niveaux de données** ([ADR-0007](../adr/0007-donnees-stockees-et-a-la-demande.md), 5 décembre 2026) : on stocke les critères de tri et les sources nationales légères ; CoSIA, LiDAR HD, BD ORTHO, OCS GE et les API (BODACC, RNE, Treg) sont lus à la demande sur un objet ou un top N, puis écrits comme faits datés. La capacité d'accueil est lue sur Caparéseau sans être stockée.
 
 Convention : les noms techniques (attributs, valeurs énumérées) sont en anglais `snake_case`, car le produit vise plusieurs pays. La documentation reste en français.
 
@@ -48,7 +48,7 @@ Convention : les noms techniques (attributs, valeurs énumérées) sont en angla
 | **Index de recherche** | Un index par cas d'usage, une ligne par site | VPS |
 | **Couche OSM** | Les données OpenStreetMap et leurs dérivés, publiés sous ODbL | À part du reste |
 
-Pour repère côté solaire : l'Occitanie compte 69 129 bâtiments de plus de 1 000 m² d'emprise, et la France 86 848 parkings de plus de 1 500 m² (couche de la Géoplateforme). Cet index tient largement sur le VPS ; les référentiels complets, non.
+Depuis l'[ADR-0007](../adr/0007-donnees-stockees-et-a-la-demande.md), la base nationale et commune de la zone pilote tient sur le VPS (environ 70 Go pour l'Occitanie, voir l'[inventaire technique](inventaire-technique.md)) ; le brut peut être effacé après import ou archivé ailleurs. Pour repère côté solaire : l'Occitanie compte 69 129 bâtiments de plus de 1 000 m² d'emprise, et la France 86 848 parkings de plus de 1 500 m² (couche de la Géoplateforme). Cet index tient largement sur le VPS ; les référentiels complets, non.
 
 ## Entités du modèle commun
 

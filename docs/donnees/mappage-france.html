@@ -52,7 +52,7 @@ code{font-family:var(--mono);font-size:.8rem;background:var(--code);padding:1px 
 <header style="display:flex;flex-direction:column;gap:10px">
   <span class="eyebrow">Radianz Geo Intel · mappage des données, France</span>
   <h1>Chaque attribut du modèle, sa source et son champ</h1>
-  <p>Version du 2 décembre 2026, issue de la recherche du 1er décembre. Elle sert les deux cas d'usage : le solaire en toiture et parking, et le foncier économique.</p>
+  <p>Version du 2 décembre 2026, issue de la recherche du 1er décembre, mise à jour le 5 décembre (capacité d'accueil et CoSIA à la demande, ADR-0007). Elle sert les deux cas d'usage : le solaire en toiture et parking, et le foncier économique.</p>
 </header>
 
 <section>
@@ -92,7 +92,7 @@ code{font-family:var(--mono);font-size:.8rem;background:var(--code);padding:1px 
     <tr class="ent"><td colspan="6">Parcelle <small>· pivot des jointures</small></td></tr>
     <tr><td class="attr">cadastral_reference, geometry, area</td><td>Cadastre Etalab</td><td>IDU (14 caractères), contour, contenance</td><td>—</td><td>Licence Ouverte</td><td><span class="st ok">ouvert</span></td></tr>
     <tr><td class="attr">lineage</td><td>Cadastre Etalab, millésimes successifs</td><td>comparaison des contours d'un millésime à l'autre</td><td>géométrie</td><td>Licence Ouverte</td><td><span class="st calc">calculé</span></td></tr>
-    <tr><td class="attr">vegetation_area, woody_area, impervious_area</td><td>IGN CoSIA (couverture du sol par IA)</td><td>classes végétales, ligneuses et imperméables croisées avec la parcelle</td><td>géométrie</td><td>licence ouverte IGN (à vérifier)</td><td><span class="st part">partiel</span> couverture Occitanie à vérifier</td></tr>
+    <tr><td class="attr">vegetation_area, woody_area, impervious_area</td><td>IGN CoSIA (couverture du sol par IA)</td><td>classes végétales, ligneuses et imperméables comptées dans la parcelle, lues à la demande (service WMS-R de la Géoplateforme) sur les sites retenus</td><td>géométrie</td><td>licence ouverte IGN (à vérifier)</td><td><span class="st part">partiel</span> à la demande, non stockée (ADR-0007)</td></tr>
 
     <tr class="ent"><td colspan="6">Unité foncière <small>· foncier</small></td></tr>
     <tr><td class="attr">parcels, area</td><td>Parcelles + droits</td><td>parcelles contiguës ayant le même SIREN</td><td>IDU, SIREN</td><td>—</td><td><span class="st calc">calculé</span></td></tr>
@@ -154,7 +154,7 @@ code{font-family:var(--mono);font-size:.8rem;background:var(--code);padding:1px 
     <tr class="ent"><td colspan="6">Réseau électrique <small>· solaire</small></td></tr>
     <tr><td class="attr">nearest_substation</td><td>Enedis, postes HTA/BT</td><td>position du poste, distance</td><td>géométrie</td><td>Licence Ouverte 2.0</td><td><span class="st ok">ouvert</span> sans capacité</td></tr>
     <tr><td class="attr">source_substation</td><td>Registre national des installations (ODRÉ)</td><td>poste source par commune</td><td>code INSEE</td><td>Licence Ouverte 2.0</td><td><span class="st ok">ouvert</span></td></tr>
-    <tr><td class="attr">grid_capacity</td><td>Caparéseau</td><td>capacité par poste source</td><td>—</td><td>aucune licence ouverte</td><td><span class="st no">exclu</span> pas de demande à RTE</td></tr>
+    <tr><td class="attr">grid_capacity</td><td>Caparéseau, fichier national CSV</td><td>INFO_NA (reste à affecter), GRD1_CDR et RTE_CDR (sans travaux), en MW ; lu à la demande pour la fiche, jamais stocké</td><td>commune → poste source (registre national) → code RTE</td><td>aucune licence ouverte ; accord écrit de RTE non demandé (risque accepté)</td><td><span class="st part">partiel</span> à la demande, pas de tri (ADR-0007)</td></tr>
 
     <tr class="ent"><td colspan="6">Installation existante et ensoleillement <small>· solaire</small></td></tr>
     <tr><td class="attr">existing_installations</td><td>Registre national des installations</td><td>installations de 36 kW et plus, par commune</td><td>code INSEE</td><td>Licence Ouverte 2.0</td><td><span class="st ok">ouvert</span></td></tr>
