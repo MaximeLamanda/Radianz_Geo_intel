@@ -119,3 +119,5 @@ Pas d'objectifs chiffrés : la priorité est de construire l'outil (décision du
 | 2026-12-04 | La toiture et le parking portent `existing_pv`, `pv_area` et `pv_coverage` ; la détection garde ses polygones et labels pour renvoyer l'image annotée, générée à la demande. |
 | 2026-12-04 | Végétation par parcelle : lue dans CoSIA (IGN), sans modèle Radianz. |
 | 2026-12-04 | Plusieurs sources de panneaux : un fait par source, l'index solaire retient une valeur par une règle de concordance. |
+| 2026-12-05 | Deux niveaux de données : on stocke les critères de tri et les sources nationales légères (moins de 1 Go) ; CoSIA, OCS GE, LiDAR HD et BD ORTHO sont lus à la demande sur un objet ou un top N, puis écrits comme faits ([inventaire technique](donnees/inventaire-technique.md)). |
+| 2026-12-05 | Capacité d'accueil des postes sources : lue à la demande sur la Géoplateforme pour la fiche, sans stockage ni critère de tri, et sans demande à RTE. Le risque juridique est accepté (les mentions légales de Caparéseau exigent un accord écrit). |
