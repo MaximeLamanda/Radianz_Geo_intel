@@ -4,6 +4,8 @@
 - [recherche/fr-foncier-bati.md](recherche/fr-foncier-bati.md) pour le foncier, le bâti, les entreprises et l'imagerie ;
 - [recherche/fr-energie-contraintes.md](recherche/fr-energie-contraintes.md) pour le réseau, l'ensoleillement, les contraintes et la réglementation.
 
+Les points d'accès, formats et volumes de chaque source, et la place nécessaire sur le VPS, sont dans l'[inventaire technique](inventaire-technique.md) (5 décembre 2026).
+
 Priorités : **P0** indispensable pour la requête de référence ; **P1** améliore la qualification des sites ; **P2** utile plus tard ou pour d'autres cibles.
 
 ## Foncier, bâti, entreprises, imagerie
@@ -88,7 +90,7 @@ Priorités : **P0** indispensable pour la requête de référence ; **P1** amél
 | Source | Problème | Conduite |
 |---|---|---|
 | Fichiers fonciers, DV3F, BDNB « ayant droit » | réservés aux ayants droit publics | ne pas utiliser |
-| Caparéseau | consultation seule ; réutilisation soumise à l'accord écrit de RTE | demander l'accord avant tout usage |
+| Caparéseau | consultation seule ; réutilisation soumise à l'accord écrit de RTE | lu à la demande pour la fiche, jamais stocké, sans demande à RTE : risque accepté le 5 décembre 2026 ([ADR-0007](../adr/0007-donnees-stockees-et-a-la-demande.md)) |
 | OpenStreetMap, BNLS, poteaux Enedis | ODbL : partage à l'identique de toute base dérivée diffusée | couche séparée (voir le [modèle](modele.md)) |
 | OpenPVMapper | CC BY 4.0 annoncée, mais contient des données OSM | clarifier avec les auteurs |
 | Couches Géoplateforme sans métadonnées (parkings de plus de 500 m², ZAER, sites d'exception) | producteur et licence inconnus | demander confirmation à l'IGN ou au Cerema |

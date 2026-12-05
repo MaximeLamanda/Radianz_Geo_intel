@@ -73,13 +73,14 @@ Pas d'objectifs chiffrés : la priorité est de construire l'outil (décision du
 - [Modèle commun](donnees/modele.md) : entités, faits sourcés, identifiants, licences.
 - [Mappage par pays](donnees/mappage.md) : quelle source remplit quel critère, dans huit pays.
 - [Catalogue des sources françaises](donnees/sources-france.md).
+- [Inventaire technique des sources](donnees/inventaire-technique.md) : accès, volumes et place nécessaire sur le VPS.
 - [Notes de recherche](donnees/recherche/README.md) du 1er décembre 2026.
 
 ## Risques et questions ouvertes
 
 1. **Cible non validée par des clients** : aucun prospect réel n'a encore été cité.
 2. **Projet annexe sans financement** : le temps disponible limite le rythme, surtout avec deux cas d'usage en parallèle.
-3. **Capacité d'accueil inutilisable en l'état** : Caparéseau n'autorise que la consultation, et toute réutilisation systématique exige l'accord écrit de RTE. De plus, RTE ne publie plus les coordonnées de ses postes depuis 2025.
+3. **Capacité d'accueil réutilisée sans accord** : Caparéseau publie un fichier national par poste source, mais ses mentions légales exigent l'accord écrit de RTE pour toute réutilisation. Depuis le 5 décembre, Radianz le lit à la demande pour la fiche, sans le stocker et sans demande à RTE : risque juridique accepté ([ADR-0007](adr/0007-donnees-stockees-et-a-la-demande.md)). RTE ne publie plus les coordonnées de ses postes depuis 2025 ; celles des postes sources viennent du jeu ouvert d'Enedis.
 4. **Le critère « poste source » ne vaut que pour les grands projets** : jusqu'à 250 kVA, une toiture se raccorde au poste HTA/BT de quartier, dont la capacité n'est publiée nulle part.
 5. **Licence ODbL** : OpenStreetMap et la plupart des socles européens (bâtiments d'Overture, modèle du JRC, EUBUCCO) imposent de publier sous la même licence toute base qui les mélange à d'autres données.
 6. **Propriétaire identifiable pour la moitié des grands bâtiments au mieux** : 49,9 % des bâtiments de plus de 1 000 m² en Occitanie ont un propriétaire personne morale connu, personnes publiques comprises. Seuls la France et le Royaume-Uni publient ce lien en open data.
@@ -87,7 +88,7 @@ Pas d'objectifs chiffrés : la priorité est de construire l'outil (décision du
 11. **Promesse publique à revoir** : le site radianz.tech affirme « Radianz n'expose pas de données nominatives sur des personnes physiques ». Afficher les dirigeants la contredit.
 8. **Changement de nomenclature** : la NAF 2025 remplace la NAF rév. 2 dans Sirene en janvier 2027.
 9. **Deux cas d'usage en parallèle** : construire le solaire et le foncier en même temps risque de disperser l'effort. Le socle commun (parcelles, propriétaires, bâtiments) limite ce risque, car il n'est construit qu'une fois.
-10. **Index foncier à dimensionner** : il compterait des dizaines de millions de parcelles, ce qui pèse lourd pour le VPS actuel.
+10. **Index foncier à dimensionner** : il compterait des dizaines de millions de parcelles, ce qui pèse lourd pour le VPS actuel. Estimation du 5 décembre 2026 dans l'[inventaire technique](donnees/inventaire-technique.md) : environ 75 à 110 Go pour l'Occitanie complète, environ 310 Go pour la France sans le brut.
 
 ## Journal des décisions
 
@@ -118,3 +119,5 @@ Pas d'objectifs chiffrés : la priorité est de construire l'outil (décision du
 | 2026-12-04 | La toiture et le parking portent `existing_pv`, `pv_area` et `pv_coverage` ; la détection garde ses polygones et labels pour renvoyer l'image annotée, générée à la demande. |
 | 2026-12-04 | Végétation par parcelle : lue dans CoSIA (IGN), sans modèle Radianz. |
 | 2026-12-04 | Plusieurs sources de panneaux : un fait par source, l'index solaire retient une valeur par une règle de concordance. |
+| 2026-12-05 | Deux niveaux de données : on stocke les critères de tri et les sources nationales légères (moins de 1 Go) ; CoSIA, OCS GE, LiDAR HD et BD ORTHO sont lus à la demande sur un objet ou un top N, puis écrits comme faits ([ADR-0007](adr/0007-donnees-stockees-et-a-la-demande.md), [inventaire technique](donnees/inventaire-technique.md)). |
+| 2026-12-05 | Capacité d'accueil des postes sources : lue à la demande dans le fichier national de Caparéseau pour la fiche, sans stockage ni critère de tri, et sans demande à RTE. Le risque juridique est accepté (les mentions légales de Caparéseau exigent un accord écrit) ([ADR-0007](adr/0007-donnees-stockees-et-a-la-demande.md)). |
